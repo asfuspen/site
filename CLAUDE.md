@@ -28,7 +28,7 @@ Site pessoal de Alessandro Ferreira sobre cibersegurança, em português do Bras
 - Sem travessão, sem trios por reflexo ("rápido, simples e seguro"), sem "não é X, é Y", sem palavras de enchimento como "crucial", "robusto", "fundamental", "vale destacar", "em resumo".
 - Negrito só em termo que o leitor vai procurar na página, nunca para dar ênfase.
 - Lista só para itens paralelos. Explicação e raciocínio ficam em parágrafo.
-- No visual: nada de rótulo decorativo acima de título, seta em link, capa abstrata gerada, contador de números, animação de entrada ou bloco de chamada com gradiente. A página inicial é o nome do autor e a lista de artigos.
+- No visual: nada de rótulo decorativo acima de título, seta em link, capa abstrata gerada, contador de números, animação de entrada ou bloco de chamada com gradiente. A página inicial usa conteúdo real como material visual: o artigo mais recente em destaque com um trecho da consulta dele, a grade de artigos e a contagem por tática do ATT&CK calculada dos dados.
 
 ## Verificação
 

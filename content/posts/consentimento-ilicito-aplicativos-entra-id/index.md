@@ -1,5 +1,5 @@
 ---
-title: "Consentimento ilícito de aplicativos no Entra ID: detectar, remover e prevenir"
+title: "Consentimento ilícito de aplicativos no Entra ID"
 date: 2026-11-16
 draft: false
 description: "Como funciona o ataque de consentimento ilícito a aplicativos OAuth, por que trocar a senha não resolve, como encontrar as concessões no Sentinel com KQL, como removê-las e como restringir o consentimento de usuários no Entra ID."

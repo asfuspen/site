@@ -1,5 +1,5 @@
 ---
-title: "Windows LAPS with Intune and Entra ID: a unique local admin password on every machine"
+title: "Windows LAPS with Intune and Entra ID"
 date: 2026-11-18
 draft: false
 description: "How to enable Windows LAPS in Microsoft Entra ID, configure the policy in Intune, control who can read the local administrator password and monitor password recoveries with KQL in Microsoft Sentinel."
