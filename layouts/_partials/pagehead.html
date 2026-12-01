@@ -1,6 +1,6 @@
 <section class="pagehead">
   <div class="wrap">
-    <p class="eyebrow mono">{{ .eyebrow }}</p>
+    {{ with .eyebrow }}<p class="eyebrow mono">{{ . }}</p>{{ end }}
     <h1>{{ .title }}</h1>
     {{ with .lead }}<div class="lead">{{ . }}</div>{{ end }}
   </div>

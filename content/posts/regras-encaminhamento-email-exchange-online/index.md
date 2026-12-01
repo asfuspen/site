@@ -1,5 +1,5 @@
 ---
-title: "Regras de encaminhamento de e-mail: detecção, triagem e resposta no Exchange Online"
+title: "Regras de encaminhamento de e-mail usadas por atacantes no Exchange Online"
 date: 2026-11-12
 draft: false
 description: "Como atacantes usam regras de caixa de entrada para desviar e esconder e-mails depois de comprometer uma conta, e como detectar, virar regra no Sentinel, investigar e responder."

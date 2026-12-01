@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" "// mitre att&ck" "title" .Title "lead" .Content) }}
+{{ partial "pagehead.html" (dict "title" .Title "lead" .Content) }}
 {{ $items := partial "mitre-items.html" . }}
 {{ $lang := site.Language.Lang }}
 {{ $covered := 0 }}{{ range hugo.Data.mitre }}{{ if where $items "tatica" .id }}{{ $covered = add $covered 1 }}{{ end }}{{ end }}

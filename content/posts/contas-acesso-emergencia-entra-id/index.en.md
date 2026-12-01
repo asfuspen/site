@@ -1,5 +1,5 @@
 ---
-title: "Emergency access accounts in Entra ID: configuration, monitoring and testing"
+title: "Emergency access accounts in Entra ID"
 date: 2026-11-15
 draft: false
 description: "Microsoft best practices for emergency access (break-glass) accounts in Microsoft Entra ID: how many to create, how to authenticate under mandatory MFA, Conditional Access exclusion, KQL usage alerts and a testing routine."

@@ -21,6 +21,15 @@ Site pessoal de Alessandro Ferreira sobre cibersegurança, em português do Bras
 - Textos da interface ficam em `i18n/pt-br.yaml` e `i18n/en.yaml`. Ao criar um texto novo em um modelo, adicione a chave nos dois arquivos.
 - Não escreva na primeira pessoa experiências que o Alessandro não teve. Deixe marcadores `<!-- Alessandro: acrescente aqui sua experiência -->` onde um relato pessoal enriqueceria o texto.
 
+## Estilo: o site não pode parecer gerado por IA
+
+- Título do post em frase direta, sem a fórmula "Tema: item, item e item". Varie o formato entre um post e outro e compare com os títulos já publicados antes de escolher.
+- Não repita o mesmo esqueleto em todo post. A seção "Conclusão" é opcional: termine onde o assunto termina, sem resumo do que acabou de ser dito e sem frase de efeito.
+- Sem travessão, sem trios por reflexo ("rápido, simples e seguro"), sem "não é X, é Y", sem palavras de enchimento como "crucial", "robusto", "fundamental", "vale destacar", "em resumo".
+- Negrito só em termo que o leitor vai procurar na página, nunca para dar ênfase.
+- Lista só para itens paralelos. Explicação e raciocínio ficam em parágrafo.
+- No visual: nada de rótulo decorativo acima de título, seta em link, capa abstrata gerada, contador de números, animação de entrada ou bloco de chamada com gradiente. A página inicial é o nome do autor e a lista de artigos.
+
 ## Verificação
 
 Antes de abrir um pull request, rode `hugo --gc --minify --buildDrafts` e confirme que o build passa.

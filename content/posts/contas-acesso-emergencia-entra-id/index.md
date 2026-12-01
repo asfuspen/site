@@ -1,5 +1,5 @@
 ---
-title: "Contas de acesso de emergência no Entra ID: configuração, monitoramento e testes"
+title: "Contas de acesso de emergência no Entra ID"
 date: 2026-11-15
 draft: false
 description: "Boas práticas da Microsoft para contas de acesso de emergência (break-glass) no Microsoft Entra ID: quantas criar, como autenticar com o MFA obrigatório, exclusão do Acesso Condicional, alerta de uso com KQL e rotina de testes."

@@ -1,11 +1,11 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" (printf "// %s" (.Title | lower)) "title" .Title "lead" .Content) }}
+{{ partial "pagehead.html" (dict "title" .Title "lead" .Content) }}
 <section class="block tight">
   <div class="wrap narrow">
     {{ with hugo.Data.palestras }}
     <ol class="timeline">
       {{ range sort . "data" "desc" }}
-      <li class="reveal">
+      <li >
         <p class="mono when">{{ .data | time.Format ":date_medium" }}{{ with .local }} · {{ . }}{{ end }}</p>
         <h3>{{ .titulo }}</h3>
         <p class="muted">{{ .evento }}</p>
@@ -14,7 +14,7 @@
       {{ end }}
     </ol>
     {{ else }}
-    <div class="callout"><div><p class="eyebrow mono">// {{ T "soon" }}</p><h2>{{ T "talks_soon_title" }}</h2><p class="muted">{{ T "talks_soon_text" }}</p></div></div>
+    <div class="callout"><div><h2>{{ T "talks_soon_title" }}</h2><p class="muted">{{ T "talks_soon_text" }}</p></div></div>
     {{ end }}
   </div>
 </section>

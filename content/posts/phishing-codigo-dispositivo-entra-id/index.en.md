@@ -1,5 +1,5 @@
 ---
-title: "Device code phishing: how to block and detect it in Entra ID"
+title: "How to block device code phishing in Entra ID"
 date: 2026-11-13
 draft: false
 description: "How device code phishing steals tokens without asking for a password, how to block the flow with Conditional Access in Microsoft Entra ID, and how to measure usage and detect abuse with KQL in Sentinel."

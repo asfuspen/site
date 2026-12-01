@@ -1,5 +1,5 @@
 ---
-title: "Standard protection ASR rules: from audit mode to block in Defender for Endpoint"
+title: "Standard protection ASR rules in Defender for Endpoint, from audit to block"
 date: 2026-11-14
 draft: false
 description: "How to turn on the three attack surface reduction (ASR) rules Microsoft classifies as standard protection, test the rest in audit mode and track the events with KQL in Defender XDR."

@@ -1,5 +1,5 @@
 ---
-title: "Phishing de código de dispositivo: como bloquear e detectar no Entra ID"
+title: "Como bloquear phishing de código de dispositivo no Entra ID"
 date: 2026-11-13
 draft: false
 description: "Como o phishing de código de dispositivo rouba tokens sem pedir senha, como bloquear o fluxo com Acesso Condicional no Microsoft Entra ID e como medir o uso e detectar abusos com KQL no Sentinel."
