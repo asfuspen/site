@@ -1,5 +1,5 @@
 ---
-title: "AD CS and the misconfigured certificate template (ESC1): posture, detection and remediation"
+title: "How to detect and fix ESC1 in AD CS"
 date: 2026-11-14
 draft: false
 description: "How an AD CS certificate template that accepts a requester-supplied name lets anyone impersonate any domain user, and how to find, detect and fix it with Defender for Identity, Defender XDR and Sentinel."

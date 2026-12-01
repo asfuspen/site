@@ -43,7 +43,7 @@
   (function () {
     try {
       var t = localStorage.getItem("tema");
-      if (t !== "light") t = "dark";
+      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   })();

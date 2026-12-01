@@ -1,0 +1,11 @@
+{{- /* Lista de artigos em linhas: data, tema, título e nível. Recebe uma lista de páginas. */ -}}
+<ol class="rows">
+  {{- range . }}
+  <li>
+    <time class="r-date mono" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+    <span class="r-cat mono">{{ index (.Params.categories | default (slice (T "article"))) 0 }}</span>
+    <a class="r-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Params.nivel }}<span class="r-level mono level level-{{ . }}">{{ T (printf "level_%s" .) }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ol>

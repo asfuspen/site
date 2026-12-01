@@ -1,5 +1,5 @@
 ---
-title: "Email forwarding rules: detection, triage and response in Exchange Online"
+title: "Email forwarding rules used by attackers in Exchange Online"
 date: 2026-11-12
 draft: false
 description: "How attackers use inbox rules to divert and hide email after compromising an account, and how to detect it, turn it into a Sentinel rule, investigate and respond."

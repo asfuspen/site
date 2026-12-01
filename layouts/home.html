@@ -1,20 +1,17 @@
 {{ define "main" }}
 {{ $posts := where site.RegularPages "Section" "posts" }}
-{{ $np := len (hugo.Data.palestras | default slice) }}{{ $nj := len (hugo.Data.projetos | default slice) }}{{ $nk := len (hugo.Data.kql | default dict) }}
-{{ $verbs := split (T "hero_verbs") "|" }}
-<section class="hero">
+{{ $queries := (where site.RegularPages "Section" "kql").ByDate.Reverse }}
+<section class="intro">
   <div class="wrap">
-    <div class="board">
-      <p class="board-label mono">{{ site.Params.headline }}</p>
-      <div class="flap" data-flap="{{ T "hero_verbs" }}" role="img" aria-label="{{ delimit $verbs " " }}">{{ range split (printf "%-9s" (index $verbs 0)) "" }}<span>{{ . }}</span>{{ end }}</div>
-      <h1>{{ T "hero_title" }} <em>{{ T "hero_title_em" }}</em></h1>
-      <div class="lead">{{ .Content }}</div>
-      <div class="cta">
-        <a class="btn primary" href="{{ "posts/" | relLangURL }}">{{ T "read_blog" }} {{ partial "icon.html" "arrow" }}</a>
-        {{ if gt $nk 0 }}<a class="btn" href="{{ "kql/" | relLangURL }}">{{ T "kql_open" }}</a>{{ end }}
-        {{ partial "social.html" . }}
-      </div>
-    </div>
+    {{ with site.Params.photo }}<img class="intro-photo" src="{{ . | relURL }}" alt="{{ T "photo_alt" }} {{ site.Params.author }}" width="88" height="88">{{ end }}
+    <h1>{{ site.Params.author }}</h1>
+    <p class="lead">{{ site.Params.bio }}</p>
+    <p class="intro-links">
+      {{ with site.GetPage "/sobre" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      {{ with site.Params.social.linkedin }}<a href="{{ . }}" rel="me noopener" target="_blank">LinkedIn</a>{{ end }}
+      {{ with site.Params.social.github }}<a href="{{ . }}" rel="me noopener" target="_blank">GitHub</a>{{ end }}
+      <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+    </p>
   </div>
 </section>
 
@@ -22,144 +19,41 @@
 <section class="block tight">
   <div class="wrap">
     <div class="block-head">
-      <h2>{{ T "latest_title" }}</h2>
-      <a class="more" href="{{ "posts/" | relLangURL }}">{{ T "see_all" }} {{ partial "icon.html" "arrow" }}</a>
+      <h2>{{ T "home_posts" }}</h2>
+      <a class="more" href="{{ "posts/" | relLangURL }}">{{ T "see_all" }}</a>
     </div>
-    <ol class="rows">
-      <li class="rows-head mono" aria-hidden="true"><span>{{ T "col_date" }}</span><span>{{ T "col_topic" }}</span><span>{{ T "col_article" }}</span><span>{{ T "col_level" }}</span></li>
-      {{ range first 8 . }}
-      <li>
-        <time class="r-date mono" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
-        <span class="r-cat mono">{{ index (.Params.categories | default (slice (T "article"))) 0 }}</span>
-        <a class="r-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ with .Params.nivel }}<span class="r-level mono level level-{{ . }}">{{ T (printf "level_%s" .) }}</span>{{ end }}
-      </li>
-      {{ end }}
-    </ol>
-  </div>
-</section>
-{{ end }}
-
-{{ if ge (len $posts) 5 }}
-<section class="stats">
-  <div class="wrap stats-grid">
-    <a class="stat" href="{{ "posts/" | relLangURL }}"><span class="dg" aria-hidden="true">{{ range split (printf "%02d" (len $posts)) "" }}<i>{{ . }}</i>{{ end }}</span><span><span class="sr-only">{{ len $posts }} </span>{{ cond (eq (len $posts) 1) (T "stat_posts_one") (T "stat_posts") }}</span></a>
-    {{ if gt $nk 0 }}<a class="stat" href="{{ "kql/" | relLangURL }}"><span class="dg" aria-hidden="true">{{ range split (printf "%02d" $nk) "" }}<i>{{ . }}</i>{{ end }}</span><span><span class="sr-only">{{ $nk }} </span>{{ T "stat_kql" }}</span></a>{{ end }}
-    {{ if gt $np 0 }}<a class="stat" href="{{ "palestras/" | relLangURL }}"><span class="dg" aria-hidden="true">{{ range split (printf "%02d" $np) "" }}<i>{{ . }}</i>{{ end }}</span><span><span class="sr-only">{{ $np }} </span>{{ T "stat_talks" }}</span></a>{{ end }}
-    {{ if gt $nj 0 }}<a class="stat" href="{{ "projetos/" | relLangURL }}"><span class="dg" aria-hidden="true">{{ range split (printf "%02d" $nj) "" }}<i>{{ . }}</i>{{ end }}</span><span><span class="sr-only">{{ $nj }} </span>{{ cond (eq $nj 1) (T "stat_projects_one") (T "stat_projects") }}</span></a>{{ end }}
-    <a class="stat" href="{{ "tags/" | relLangURL }}"><span class="dg" aria-hidden="true">{{ range split (printf "%02d" (len site.Taxonomies.tags)) "" }}<i>{{ . }}</i>{{ end }}</span><span><span class="sr-only">{{ len site.Taxonomies.tags }} </span>{{ T "stat_tags" }}</span></a>
+    {{ partial "post-rows.html" (first 10 .) }}
   </div>
 </section>
 {{ end }}
 
 <section class="block">
-  <div class="wrap">
-    <p class="eyebrow mono">{{ T "eyebrow_areas" }}</p>
-    <h2>{{ T "areas_title" }}</h2>
-    <div class="areas">
-      {{ range hugo.Data.areas }}
-      {{ $term := false }}{{ with .tag }}{{ with site.GetPage (printf "/tags/%s" (urlize .)) }}{{ $term = . }}{{ end }}{{ end }}
-      {{ $nq := 0 }}{{ with .tag }}{{ $nq = len (partial "kql-for-term.html" .) }}{{ end }}
-      {{ if $term }}<a class="area reveal" href="{{ $term.RelPermalink }}">{{ else }}<div class="area reveal">{{ end }}
-        <span class="area-ico">{{ partial "icon.html" .icone }}</span>
-        <h3>{{ .nome }}</h3>
-        <p>{{ index . site.Language.Lang | default .pt }}</p>
-        <p class="mono area-count">{{ if $term }}{{ len $term.Pages }} {{ cond (eq (len $term.Pages) 1) (T "kind_post") (T "term_posts") }}{{ if $nq }}, {{ $nq }} {{ T "term_queries" }}{{ end }}{{ else }}{{ T "soon" }}{{ end }}</p>
-      {{ if $term }}</a>{{ else }}</div>{{ end }}
-      {{ end }}
-    </div>
-  </div>
-</section>
-
-{{ if gt $nk 0 }}
-<section class="block">
-  <div class="wrap">
-    <div class="kql-teaser reveal">
-      <div>
-        <p class="eyebrow mono">{{ T "eyebrow_kql" }}</p>
-        <h2>{{ T "kql_teaser_title" }}</h2>
-        <p class="muted">{{ T "kql_teaser_text" }}</p>
-        <div class="cta"><a class="btn primary" href="{{ "kql/" | relLangURL }}">{{ T "kql_open" }} {{ partial "icon.html" "arrow" }}</a></div>
-      </div>
-      {{ with index (partial "kql-list.html" .) 1 }}
-      <pre class="mono" aria-hidden="true"><code>{{ .query }}</code></pre>
-      {{ end }}
-    </div>
-  </div>
-</section>
-{{ end }}
-
-{{ $mitems := partial "mitre-items.html" . }}
-{{ if $mitems }}
-<section class="block">
-  <div class="wrap">
-    <div class="block-head">
-      <div>
-        <p class="eyebrow mono">{{ T "eyebrow_mitre" }}</p>
-        <h2>{{ T "mitre_teaser_title" }}</h2>
-      </div>
-      <a class="more" href="{{ "mitre/" | relLangURL }}">{{ T "mitre_open" }} {{ partial "icon.html" "arrow" }}</a>
-    </div>
-    <a class="mitre-strip reveal" href="{{ "mitre/" | relLangURL }}" aria-label="{{ T "mitre_open" }}">
-      {{ range hugo.Data.mitre }}
-      {{ $n := len (where $mitems "tatica" .id) }}
-      {{ if $n }}<span class="cell on" title="{{ index . site.Language.Lang | default .pt }}"><i style="--n: {{ $n }}"></i><b class="mono">{{ $n }}</b><em>{{ index . site.Language.Lang | default .pt }}</em></span>{{ end }}
-      {{ end }}
-    </a>
-  </div>
-</section>
-{{ end }}
-
-<section class="block">
-  <div class="wrap about-home">
-    <div class="about-photo reveal">
-      {{ with site.Params.photo }}<img src="{{ . | relURL }}" alt="{{ T "photo_alt" }} {{ site.Params.author }}" width="220" height="220" loading="lazy">{{ else }}<div class="photo-ph">{{ partial "icon.html" "shield" }}</div>{{ end }}
-    </div>
+  <div class="wrap home-cols">
+    {{ with $queries }}
     <div>
-      <p class="eyebrow mono">{{ T "eyebrow_about" }}</p>
-      <h2>{{ site.Params.author }}</h2>
-      <p class="lead">{{ site.Params.bio }}</p>
-      {{ with hugo.Data.certificacoes }}
-      <p class="eyebrow mono certs-label">{{ T "eyebrow_certs" }}</p>
-      <ul class="certs">
-        {{ range . }}
-        <li>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}<b class="mono">{{ .codigo }}</b><span>{{ .nome }}</span>{{ with .url }}</a>{{ end }}</li>
+      <div class="block-head">
+        <h2>{{ T "home_queries" }}</h2>
+        <a class="more" href="{{ "kql/" | relLangURL }}">{{ T "see_all_f" }}</a>
+      </div>
+      <ul class="qrows">
+        {{ range first 6 . }}
+        <li><a class="q-title" href="{{ .RelPermalink }}">{{ .Title }}</a><span class="mono q-meta">{{ .Params.q.produto }} / {{ .Params.q.tabela }}</span></li>
         {{ end }}
       </ul>
-      {{ end }}
-      <div class="cta">
-        <a class="btn" href="{{ "sobre/" | relLangURL }}">{{ T "more_about" }} {{ partial "icon.html" "arrow" }}</a>
-      </div>
     </div>
-  </div>
-</section>
-
-{{ if ge (len site.Taxonomies.tags) 6 }}{{ with site.Taxonomies.tags }}
-<section class="block">
-  <div class="wrap">
-    <p class="eyebrow mono">{{ T "eyebrow_topics" }}</p>
-    <h2>{{ T "topics_title" }}</h2>
-    <ul class="tagcloud">
-      {{ range .ByCount }}
-      <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title | lower }} <span>{{ .Count }}</span></a></li>
-      {{ end }}
-    </ul>
-  </div>
-</section>
-{{ end }}{{ end }}
-
-<section class="block">
-  <div class="wrap">
-    <div class="callout reveal">
-      <div>
-        <p class="eyebrow mono">{{ T "eyebrow_community" }}</p>
-        <h2>{{ T "community_title" }}</h2>
-        <p class="muted">{{ T "community_text" }}</p>
-      </div>
-      <div class="cta">
-        {{ with site.Params.social.linkedin }}<a class="btn primary" href="{{ . }}" target="_blank" rel="noopener">{{ T "connect_linkedin" }} {{ partial "icon.html" "arrow" }}</a>{{ end }}
-        {{ with site.Params.newsletter }}<a class="btn" href="{{ . }}" target="_blank" rel="noopener">{{ T "subscribe_newsletter" }}</a>{{ else }}<a class="btn" href="{{ "index.xml" | relLangURL }}">{{ T "subscribe_feed" }}</a>{{ end }}
-      </div>
+    {{ end }}
+    <div>
+      <div class="block-head"><h2>{{ T "home_products" }}</h2></div>
+      <ul class="qrows">
+        {{ range hugo.Data.areas }}
+        {{ $term := false }}{{ with .tag }}{{ with site.GetPage (printf "/tags/%s" (urlize .)) }}{{ $term = . }}{{ end }}{{ end }}
+        {{ $nq := 0 }}{{ with .tag }}{{ $nq = len (partial "kql-for-term.html" .) }}{{ end }}
+        {{ if $term }}
+        <li><a class="q-title" href="{{ $term.RelPermalink }}">{{ .nome }}</a><span class="mono q-meta">{{ len $term.Pages }} {{ cond (eq (len $term.Pages) 1) (T "kind_post") (T "term_posts") }}{{ if $nq }}, {{ $nq }} {{ T "term_queries" }}{{ end }}</span></li>
+        {{ end }}
+        {{ end }}
+        <li><a class="q-title" href="{{ "mitre/" | relLangURL }}">{{ T "foot_mitre" }}</a><span class="mono q-meta">{{ T "home_mitre" }}</span></li>
+      </ul>
     </div>
   </div>
 </section>

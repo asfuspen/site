@@ -12,7 +12,6 @@
         <span>{{ T "by" }} {{ site.Params.author }}</span>
       </p>
     </div>
-    <div class="wrap"><div class="post-cover">{{ partial "cover.html" . }}</div></div>
   </header>
   <div class="wrap post-grid">
     <div class="prose">
@@ -48,7 +47,7 @@
       {{ .Content }}
       {{ with .GetTerms "tags" }}
       <ul class="tagcloud small">
-        {{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .Title | lower }}</a></li>{{ end }}
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title | lower }}</a></li>{{ end }}
       </ul>
       {{ end }}
       <div class="share mono">
@@ -76,9 +75,8 @@
   {{ with $related }}
   <section class="block">
     <div class="wrap">
-      <p class="eyebrow mono">{{ T "eyebrow_related" }}</p>
       <h2>{{ T "related" }}</h2>
-      <div class="grid after-head">{{ range . }}{{ partial "card.html" (dict "page" .) }}{{ end }}</div>
+      {{ partial "post-rows.html" . }}
     </div>
   </section>
   {{ end }}

@@ -524,3 +524,68 @@ div.area .area-count { color: var(--muted); }
   .foot-brand { grid-column: 1 / -1; }
 }
 .prose .seriesbox + .sheet-post { margin-top: 18px; }
+
+/* ---------- Visual sóbrio: tipografia de texto nos títulos, menos enfeite ---------- */
+:root { --radius: 6px; --accent: #e0a52e; --accent2: #e8c57a; }
+:root[data-theme="light"] { --bg: #ffffff; --bg2: #f7f7f5; --surface: #f7f7f5; --surface2: #ecece8; --line: #dcdcd6; --text: #1a1c20; --muted: #5a5f69; --accent: #7a5200; --accent2: #6b4a00; }
+h1, h2, h3 { font-family: var(--body); letter-spacing: -.015em; }
+.brand { font-family: var(--body); font-weight: 700; font-size: 1.02rem; }
+.brand b { color: inherit; font-weight: 700; }
+.brand-name { letter-spacing: -.01em; }
+.reveal { opacity: 1; transform: none; transition: none; }
+.eyebrow { color: var(--muted); margin-bottom: 10px; }
+.pagehead { padding: 48px 0 26px; }
+.pagehead h1 { font-weight: 750; }
+.prose h2::before { content: none; }
+.meta > * + *::before { content: none; }
+.more { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; padding: 4px 0; }
+.more:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.btn:hover { transform: none; }
+.block { padding: 40px 0; }
+.block h2 { font-size: 1.25rem; font-weight: 700; }
+.block-head { margin-bottom: 14px; align-items: baseline; }
+
+.intro { padding: 56px 0 30px; }
+.intro h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 750; }
+.intro .lead { margin-top: 12px; font-size: 1.12rem; max-width: 60ch; color: var(--text); }
+.intro-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin-bottom: 18px; display: block; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; }
+.intro-links a { padding: 4px 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; color: var(--muted); }
+.intro-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.home-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+
+.rows .r-date, .rows .r-cat { color: var(--muted); }
+.rows .r-title { font-weight: 600; }
+.rows li:not(.rows-head):hover { background: none; }
+.rows .r-level { border: 0; padding: 0; }
+.level-avancado { color: var(--muted); }
+.level-intermediario { color: var(--muted); }
+.tag-cat { color: var(--muted); border: 0; background: none; padding: 0; border-radius: 0; }
+.tagcloud a { border-radius: 6px; padding: 6px 12px; font-family: var(--body); font-size: .92rem; }
+.tagcloud a:hover { transform: none; }
+.tech { border-radius: 4px; color: var(--text); border-color: var(--line); background: var(--surface2); }
+.kql-chips button { border-radius: 6px; }
+.kql-chips button.on { color: var(--text); border-color: var(--text); background: none; }
+.sheet-title, .toc > p { color: var(--muted); }
+.seriesbox { border-left-width: 1px; border-radius: var(--radius); }
+.callout { background: var(--surface); border-radius: var(--radius); padding: 26px; }
+.callout::after { content: none; }
+.kql, .sheet, .idcard { border-radius: var(--radius); }
+.kql:target { box-shadow: none; }
+.site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+.nav a { border-radius: 4px; }
+.nav a[aria-current] { box-shadow: none; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.area:hover, .card:hover { transform: none; }
+.about > .idcard:not(:has(img)) { display: none; }
+.about:has(> .idcard:not(:has(img))) { grid-template-columns: minmax(0, 760px); }
+
+@media (max-width: 760px) {
+  .home-cols { grid-template-columns: 1fr; gap: 34px; }
+  .intro { padding-top: 36px; }
+}
+.foot-name { font-family: var(--body); }
+.home-cols .qrows li { display: block; padding-block: 12px; }
+.home-cols .qrows .q-title, .home-cols .qrows .q-meta { display: block; }
+.projects h2 { font-size: 1.1rem; }
+.projects li { padding-block: 16px; }
+.projects p { max-width: 70ch; margin-top: 4px; }

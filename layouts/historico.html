@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" (printf "// %s" (.Title | lower)) "title" .Title "lead" .Content) }}
+{{ partial "pagehead.html" (dict "title" .Title "lead" .Content) }}
 {{ $items := slice }}
 {{ range where site.RegularPages "Section" "posts" }}{{ $items = $items | append (dict "d" (.Date.Format "2006-01-02") "k" (T "kind_post") "t" .Title "u" .RelPermalink) }}{{ end }}
 {{ range where site.RegularPages "Section" "kql" }}{{ if not .Date.IsZero }}{{ $items = $items | append (dict "d" (.Date.Format "2006-01-02") "k" (T "kind_query") "t" .Title "u" .RelPermalink) }}{{ end }}{{ end }}

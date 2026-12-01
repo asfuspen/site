@@ -1,10 +1,10 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" (printf "// %s" (.Title | lower)) "title" .Title "lead" .Description) }}
+{{ partial "pagehead.html" (dict "title" .Title "lead" .Description) }}
 <section class="block tight">
   <div class="wrap about">
     <div class="prose">{{ .Content }}</div>
     <aside class="idcard">
-      {{ with site.Params.photo }}<img src="{{ . | relURL }}" alt="{{ T "photo_alt" }} {{ site.Params.author }}" width="96" height="96">{{ else }}<div class="idph">{{ partial "icon.html" "shield" }}</div>{{ end }}
+      {{ with site.Params.photo }}<img src="{{ . | relURL }}" alt="{{ T "photo_alt" }} {{ site.Params.author }}" width="96" height="96">{{ end }}
       <p class="foot-name">{{ site.Params.author }}</p>
       <p class="muted">{{ site.Params.bio }}</p>
       {{ partial "social.html" . }}

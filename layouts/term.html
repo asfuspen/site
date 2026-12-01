@@ -1,9 +1,9 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" (printf "// %s" (cond (eq .Data.Plural "tags") (T "topic") (cond (eq .Data.Plural "series") (T "series_label" | lower) (T "category")))) "title" (printf "#%s" (.Title | lower))) }}
+{{ partial "pagehead.html" (dict "eyebrow" (cond (eq .Data.Plural "tags") (T "topic") (cond (eq .Data.Plural "series") (T "series_label" | lower) (T "category"))) "title" .Title) }}
 <section class="block tight">
   <div class="wrap">
     <h2 class="month-title mono">{{ len .Pages }} {{ cond (eq (len .Pages) 1) (T "kind_post") (T "term_posts") }}</h2>
-    <div class="grid">{{ range .Pages.ByDate.Reverse }}{{ partial "card.html" (dict "page" .) }}{{ end }}</div>
+    {{ partial "post-rows.html" .Pages.ByDate.Reverse }}
     {{ if eq .Data.Plural "tags" }}
     {{ with partial "kql-for-term.html" (.Title | lower) }}
     <h2 class="month-title mono term-q">{{ len . }} {{ T "term_queries" }}</h2>

@@ -1,8 +1,7 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ T "home" }}">
-      <span class="brand-mark">{{ partial "icon.html" "shield" }}</span>
-      <span class="brand-name">alessandro<b>ferreira</b></span>
+      <span class="brand-name">{{ site.Params.author }}</span>
     </a>
     <nav class="nav" aria-label="Principal">
       {{ $cur := . }}

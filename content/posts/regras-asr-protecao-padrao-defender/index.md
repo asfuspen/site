@@ -1,5 +1,5 @@
 ---
-title: "Regras ASR de proteção padrão: do modo auditoria ao bloqueio no Defender for Endpoint"
+title: "Regras ASR de proteção padrão no Defender for Endpoint, da auditoria ao bloqueio"
 date: 2026-11-14
 draft: false
 description: "Como ativar as três regras de redução da superfície de ataque (ASR) que a Microsoft classifica como proteção padrão, testar o restante em modo auditoria e acompanhar os eventos com KQL no Defender XDR."

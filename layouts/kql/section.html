@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" "// kql" "title" .Title "lead" .Content) }}
+{{ partial "pagehead.html" (dict "title" .Title "lead" .Content) }}
 {{ $en := eq site.Language.Lang "en" }}
 <section class="block tight">
   <div class="wrap" data-kql>
@@ -16,7 +16,7 @@
     <div class="kql-list">
       {{ range (partial "kql-list.html" .) }}
       {{ $t := cond $en (.title_en | default .titulo) .titulo }}{{ $d := cond $en (.desc_en | default .descricao) .descricao }}
-      <article class="kql reveal" id="{{ .id }}" data-prod="{{ .produto }}" data-text="{{ printf "%s %s %s %s %s" $t $d .produto .tabela (delimit (.tags | default slice) " ") | lower }}{{ range .mitre }} {{ .tecnica | lower }} {{ .nome | lower }}{{ end }}">
+      <article class="kql" id="{{ .id }}" data-prod="{{ .produto }}" data-text="{{ printf "%s %s %s %s %s" $t $d .produto .tabela (delimit (.tags | default slice) " ") | lower }}{{ range .mitre }} {{ .tecnica | lower }} {{ .nome | lower }}{{ end }}">
         <header>
           <div>
             <h2><a href="{{ with site.GetPage (printf "/kql/%s" .id) }}{{ .RelPermalink }}{{ else }}#{{ .id }}{{ end }}">{{ $t }}</a></h2>

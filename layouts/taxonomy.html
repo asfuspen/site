@@ -1,10 +1,10 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" (T "index") "title" (cond (eq .Data.Plural "tags") (T "topics") (cond (eq .Data.Plural "series") (T "series") (T "categories")))) }}
+{{ partial "pagehead.html" (dict "title" (cond (eq .Data.Plural "tags") (T "topics") (cond (eq .Data.Plural "series") (T "series") (T "categories")))) }}
 <section class="block tight">
   <div class="wrap">
     <ul class="tagcloud">
       {{ range .Data.Terms.ByCount }}
-      <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title | lower }} <span>{{ .Count }}</span></a></li>
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title | lower }} <span>{{ .Count }}</span></a></li>
       {{ end }}
     </ul>
   </div>

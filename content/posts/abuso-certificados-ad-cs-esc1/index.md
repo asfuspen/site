@@ -1,5 +1,5 @@
 ---
-title: "AD CS e o modelo de certificado mal configurado (ESC1): postura, detecção e correção"
+title: "Como detectar e corrigir o ESC1 no AD CS"
 date: 2026-11-14
 draft: false
 description: "Como um modelo de certificado do AD CS que aceita o nome informado pelo solicitante permite se passar por qualquer usuário do domínio, e como encontrar, detectar e corrigir com Defender for Identity, Defender XDR e Sentinel."

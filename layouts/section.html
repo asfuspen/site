@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "pagehead.html" (dict "eyebrow" (printf "// %s" (.Title | lower)) "title" .Title "lead" .Content) }}
+{{ partial "pagehead.html" (dict "title" .Title "lead" .Content) }}
 <section class="block tight">
   <div class="wrap">
     {{ $pag := .Paginate .RegularPages }}
