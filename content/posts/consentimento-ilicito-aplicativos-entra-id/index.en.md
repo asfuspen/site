@@ -1,5 +1,5 @@
 ---
-title: "Illicit consent grants in Entra ID: detect, remove and prevent"
+title: "Illicit consent grants in Entra ID"
 date: 2026-11-16
 draft: false
 description: "How the illicit consent grant attack on OAuth apps works, why a password reset does not fix it, how to find the grants in Sentinel with KQL, how to remove them and how to restrict user consent in Entra ID."

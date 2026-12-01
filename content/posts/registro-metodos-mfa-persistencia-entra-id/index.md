@@ -1,5 +1,5 @@
 ---
-title: "Registro de MFA como persistência no Entra ID: detectar, responder e proteger"
+title: "Registro de MFA usado como persistência no Entra ID"
 date: 2026-11-17
 draft: false
 description: "Como um atacante com a senha de um usuário registra o próprio método de MFA para manter o acesso, como encontrar esses registros nos logs de auditoria do Entra ID com KQL e como proteger o registro de informações de segurança com Acesso Condicional."

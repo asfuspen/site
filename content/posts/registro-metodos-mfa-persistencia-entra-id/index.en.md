@@ -1,5 +1,5 @@
 ---
-title: "MFA registration as persistence in Entra ID: detect, respond and protect"
+title: "MFA registration used as persistence in Entra ID"
 date: 2026-11-17
 draft: false
 description: "How an attacker holding a user's password registers their own MFA method to keep access, how to find those registrations in Entra ID audit logs with KQL, and how to protect security info registration with Conditional Access."

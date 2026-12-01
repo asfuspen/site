@@ -1,5 +1,5 @@
 ---
-title: "Windows LAPS com Intune e Entra ID: senha única de administrador local em cada máquina"
+title: "Windows LAPS com Intune e Entra ID"
 date: 2026-11-18
 draft: false
 description: "Como habilitar o Windows LAPS no Microsoft Entra ID, configurar a política no Intune, controlar quem pode ler a senha do administrador local e monitorar as recuperações de senha com KQL no Microsoft Sentinel."

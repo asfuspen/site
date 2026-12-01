@@ -1,34 +1,86 @@
 {{ define "main" }}
-{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
 {{ $queries := (where site.RegularPages "Section" "kql").ByDate.Reverse }}
-<section class="intro">
-  <div class="wrap">
-    {{ with site.Params.photo }}<img class="intro-photo" src="{{ . | relURL }}" alt="{{ T "photo_alt" }} {{ site.Params.author }}" width="88" height="88">{{ end }}
-    <h1>{{ site.Params.author }}</h1>
-    <p class="lead">{{ site.Params.bio }}</p>
-    <p class="intro-links">
-      {{ with site.GetPage "/sobre" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
-      {{ with site.Params.social.linkedin }}<a href="{{ . }}" rel="me noopener" target="_blank">LinkedIn</a>{{ end }}
-      {{ with site.Params.social.github }}<a href="{{ . }}" rel="me noopener" target="_blank">GitHub</a>{{ end }}
-      <a href="{{ "index.xml" | relLangURL }}">RSS</a>
-    </p>
+{{ $kql := partial "kql-list.html" . }}
+<section class="mast">
+  <div class="wrap mast-grid">
+    <div>
+      <h1>{{ site.Params.author }}</h1>
+      <p class="mast-bio">{{ site.Params.bio }}</p>
+    </div>
+    <ul class="mast-facts mono">
+      <li><a href="{{ "posts/" | relLangURL }}"><b>{{ len $posts }}</b> {{ T "term_posts" }}</a></li>
+      <li><a href="{{ "kql/" | relLangURL }}"><b>{{ len $kql }}</b> {{ T "term_queries" }}</a></li>
+      {{ with index $posts 0 }}<li>{{ T "home_updated" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></li>{{ end }}
+    </ul>
   </div>
 </section>
 
-{{ with $posts }}
-<section class="block tight">
-  <div class="wrap">
-    <div class="block-head">
-      <h2>{{ T "home_posts" }}</h2>
-      <a class="more" href="{{ "posts/" | relLangURL }}">{{ T "see_all" }}</a>
-    </div>
-    {{ partial "post-rows.html" (first 10 .) }}
+{{ with index $posts 0 }}
+{{ $slug := "" }}{{ with .File }}{{ $slug = path.Base .Dir }}{{ end }}
+{{ $q := index (where $kql "post" $slug) 0 }}
+<section class="lead-post">
+  <div class="wrap lead-grid{{ if not $q }} no-code{{ end }}">
+    <article>
+      <p class="mono lead-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time><span>{{ index (.Params.categories | default (slice (T "article"))) 0 }}</span><span>{{ .ReadingTime }} {{ T "min_read" }}</span></p>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="lead-sum">{{ .Params.summary | default .Summary | plainify }}</p>
+      <a class="btn primary" href="{{ .RelPermalink }}">{{ T "home_read" }}</a>
+    </article>
+    {{ with $q }}
+    {{ $qp := site.GetPage (printf "/kql/%s" .id) }}
+    <figure class="lead-code">
+      <div class="lead-code-body"><pre><code>{{ range first 11 (split (strings.TrimSpace .query) "\n") }}{{ $l := htmlEscape . }}{{ $l = replaceRE `(&#34;.*?&#34;)` `<span class="s">$1</span>` $l }}{{ $l = replaceRE `^(\s*\|\s*)([a-z][a-z-]*)` `<span class="p">$1</span><span class="k">$2</span>` $l }}{{ $l | safeHTML }}
+{{ end }}</code></pre></div>
+      <figcaption class="mono">{{ T "home_query_from" }} {{ with $qp }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}<span>{{ .produto }} / {{ .tabela }}</span></figcaption>
+    </figure>
+    {{ end }}
   </div>
 </section>
 {{ end }}
 
+{{ with after 1 $posts }}
 <section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <h2>{{ T "home_more" }}</h2>
+      <a class="more" href="{{ "posts/" | relLangURL }}">{{ T "see_all" }}</a>
+    </div>
+    <div class="story-grid">
+      {{ range first 4 . }}
+      <article class="story">
+        <p class="mono story-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time><span>{{ index (.Params.categories | default (slice (T "article"))) 0 }}</span>{{ with .Params.nivel }}<span>{{ T (printf "level_%s" .) }}</span>{{ end }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Params.summary | default .Summary | plainify | truncate 190 }}</p>
+      </article>
+      {{ end }}
+    </div>
+    {{ with after 4 . }}{{ partial "post-rows.html" (first 6 .) }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="block band">
   <div class="wrap home-cols">
+    {{ $mitems := partial "mitre-items.html" . }}
+    {{ if $mitems }}
+    <div>
+      <div class="block-head">
+        <h2>{{ T "home_coverage" }}</h2>
+        <a class="more" href="{{ "mitre/" | relLangURL }}">{{ T "mitre_open" }}</a>
+      </div>
+      {{ $max := 1 }}{{ range hugo.Data.mitre }}{{ $n := len (where $mitems "tatica" .id) }}{{ if gt $n $max }}{{ $max = $n }}{{ end }}{{ end }}
+      <ul class="bars">
+        {{ range hugo.Data.mitre }}
+        {{ $n := len (where $mitems "tatica" .id) }}
+        {{ if $n }}
+        <li><a href="{{ "mitre/" | relLangURL }}#{{ .id }}"><span class="bar-name">{{ index . site.Language.Lang | default .pt }}</span><span class="bar-track"><i style="width: {{ div (mul $n 100) $max }}%"></i></span><b class="mono">{{ $n }}</b></a></li>
+        {{ end }}
+        {{ end }}
+      </ul>
+      <p class="mono muted bars-note">{{ T "home_coverage_note" }}</p>
+    </div>
+    {{ end }}
     {{ with $queries }}
     <div>
       <div class="block-head">
@@ -36,25 +88,35 @@
         <a class="more" href="{{ "kql/" | relLangURL }}">{{ T "see_all_f" }}</a>
       </div>
       <ul class="qrows">
-        {{ range first 6 . }}
+        {{ range first 5 . }}
         <li><a class="q-title" href="{{ .RelPermalink }}">{{ .Title }}</a><span class="mono q-meta">{{ .Params.q.produto }} / {{ .Params.q.tabela }}</span></li>
         {{ end }}
       </ul>
     </div>
     {{ end }}
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap about-strip">
+    {{ with site.Params.photo }}<img src="{{ . | relURL }}" alt="{{ T "photo_alt" }} {{ site.Params.author }}" width="96" height="96" loading="lazy">{{ end }}
     <div>
-      <div class="block-head"><h2>{{ T "home_products" }}</h2></div>
-      <ul class="qrows">
-        {{ range hugo.Data.areas }}
-        {{ $term := false }}{{ with .tag }}{{ with site.GetPage (printf "/tags/%s" (urlize .)) }}{{ $term = . }}{{ end }}{{ end }}
-        {{ $nq := 0 }}{{ with .tag }}{{ $nq = len (partial "kql-for-term.html" .) }}{{ end }}
-        {{ if $term }}
-        <li><a class="q-title" href="{{ $term.RelPermalink }}">{{ .nome }}</a><span class="mono q-meta">{{ len $term.Pages }} {{ cond (eq (len $term.Pages) 1) (T "kind_post") (T "term_posts") }}{{ if $nq }}, {{ $nq }} {{ T "term_queries" }}{{ end }}</span></li>
-        {{ end }}
-        {{ end }}
-        <li><a class="q-title" href="{{ "mitre/" | relLangURL }}">{{ T "foot_mitre" }}</a><span class="mono q-meta">{{ T "home_mitre" }}</span></li>
-      </ul>
+      <h2>{{ T "home_about" }}</h2>
+      <div class="about-text">{{ .Content }}</div>
+      <p class="intro-links">
+        {{ with site.GetPage "/sobre" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+        {{ with site.Params.social.linkedin }}<a href="{{ . }}" rel="me noopener" target="_blank">LinkedIn</a>{{ end }}
+        {{ with site.Params.social.github }}<a href="{{ . }}" rel="me noopener" target="_blank">GitHub</a>{{ end }}
+        <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+      </p>
     </div>
+    <ul class="qrows products">
+      {{ range hugo.Data.areas }}
+      {{ $term := false }}{{ with .tag }}{{ with site.GetPage (printf "/tags/%s" (urlize .)) }}{{ $term = . }}{{ end }}{{ end }}
+      {{ $nq := 0 }}{{ with .tag }}{{ $nq = len (partial "kql-for-term.html" .) }}{{ end }}
+      {{ if $term }}<li><a class="q-title" href="{{ $term.RelPermalink }}">{{ .nome }}</a><span class="mono q-meta">{{ len $term.Pages }} {{ cond (eq (len $term.Pages) 1) (T "kind_post") (T "term_posts") }}{{ if $nq }}, {{ $nq }} {{ T "term_queries" }}{{ end }}</span></li>{{ end }}
+      {{ end }}
+    </ul>
   </div>
 </section>
 {{ end }}
