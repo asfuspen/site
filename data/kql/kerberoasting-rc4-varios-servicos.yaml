@@ -1,0 +1,35 @@
+id: "kerberoasting-rc4-varios-servicos"
+ordem: 20261202
+post: "rc4-kerberos-kerberoasting-active-directory"
+titulo: "Conta pedindo tickets RC4 para vários serviços"
+title_en: "Account requesting RC4 tickets for many services"
+descricao: "Procura contas que, a partir do mesmo IP, receberam em uma hora tickets RC4 para cinco ou mais serviços distintos, ignorando contas de computador e krbtgt. O limite é ponto de partida para ajustar."
+desc_en: "Looks for accounts that, from the same IP, received RC4 tickets for five or more distinct services within one hour, ignoring computer accounts and krbtgt. The threshold is a starting point to tune."
+produto: "Sentinel"
+tabela: "SecurityEvent"
+tags: ["identidade", "active directory", "kerberos"]
+mitre:
+  - { tatica: "TA0006", tecnica: "T1558.003", nome: "Kerberoasting" }
+query: |
+  let ServiceThreshold = 5;
+  SecurityEvent
+  | where TimeGenerated > ago(1d)
+  | where EventID == 4769
+  | extend EventXml = parse_xml(EventData)
+  | mv-apply DataItem = EventXml.EventData.Data on (
+      summarize Fields = make_bag(bag_pack(tostring(DataItem["@Name"]), tostring(DataItem["#text"])))
+  )
+  | extend TicketEncryption = tostring(Fields.TicketEncryptionType),
+           TicketStatus = tostring(Fields.Status),
+           TargetService = tostring(Fields.ServiceName),
+           Requester = tostring(Fields.TargetUserName),
+           ClientIp = tostring(Fields.IpAddress)
+  | where TicketStatus == "0x0" and TicketEncryption == "0x17"
+  | where TargetService !endswith "$" and TargetService != "krbtgt"
+  | summarize DistinctServices = dcount(TargetService),
+              Services = make_set(TargetService, 50),
+              FirstSeen = min(TimeGenerated),
+              LastSeen = max(TimeGenerated)
+      by Requester, ClientIp, bin(TimeGenerated, 1h)
+  | where DistinctServices >= ServiceThreshold
+  | sort by DistinctServices desc
