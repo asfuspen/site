@@ -1,0 +1,31 @@
+id: "tickets-kerberos-rc4"
+ordem: 20261202
+post: "rc4-kerberos-kerberoasting-active-directory"
+titulo: "Serviços que ainda recebem tickets Kerberos com RC4"
+title_en: "Services still receiving RC4 Kerberos tickets"
+descricao: "Extrai os campos do evento 4769 em EventData e lista, por serviço e controlador de domínio, os tickets emitidos com RC4 (0x17) nos últimos sete dias, com as contas e os IPs que pediram."
+desc_en: "Extracts event 4769 fields from EventData and lists, per service and domain controller, the tickets issued with RC4 (0x17) in the last seven days, with the requesting accounts and IPs."
+produto: "Sentinel"
+tabela: "SecurityEvent"
+tags: ["identidade", "active directory", "kerberos"]
+mitre:
+  - { tatica: "TA0006", tecnica: "T1558.003", nome: "Kerberoasting" }
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(7d)
+  | where EventID == 4769
+  | extend EventXml = parse_xml(EventData)
+  | mv-apply DataItem = EventXml.EventData.Data on (
+      summarize Fields = make_bag(bag_pack(tostring(DataItem["@Name"]), tostring(DataItem["#text"])))
+  )
+  | extend TicketEncryption = tostring(Fields.TicketEncryptionType),
+           TicketStatus = tostring(Fields.Status),
+           TargetService = tostring(Fields.ServiceName),
+           Requester = tostring(Fields.TargetUserName),
+           ClientIp = tostring(Fields.IpAddress)
+  | where TicketStatus == "0x0" and TicketEncryption == "0x17"
+  | summarize Tickets = count(),
+              Requesters = make_set(Requester, 20),
+              ClientIps = make_set(ClientIp, 20)
+      by TargetService, DomainController = Computer
+  | sort by Tickets desc
