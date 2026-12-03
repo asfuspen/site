@@ -1,0 +1,21 @@
+id: "criacao-tarefa-agendada-schtasks"
+ordem: 20261203
+post: "tarefas-agendadas-persistencia-windows"
+titulo: "Tarefas agendadas criadas com o schtasks"
+title_en: "Scheduled tasks created with schtasks"
+descricao: "Lista as chamadas ao schtasks.exe que criam tarefas, inclusive cópias renomeadas, marca as que executam como SYSTEM e mostra o processo que fez a chamada."
+desc_en: "Lists schtasks.exe calls that create tasks, including renamed copies, flags the ones that run as SYSTEM and shows the calling process."
+produto: "Defender XDR"
+tabela: "DeviceProcessEvents"
+tags: ["endpoint", "persistência"]
+mitre:
+  - { tatica: "TA0003", tecnica: "T1053.005", nome: "Scheduled Task" }
+query: |
+  DeviceProcessEvents
+  | where Timestamp > ago(7d)
+  | where FileName =~ "schtasks.exe" or ProcessVersionInfoOriginalFileName =~ "schtasks.exe"
+  | where ProcessCommandLine contains "/create"
+  | extend RunsAsSystem = ProcessCommandLine matches regex @'(?i)/ru\s+"?(nt authority\\)?system'
+  | project Timestamp, DeviceName, AccountName, RunsAsSystem, ProcessCommandLine,
+      InitiatingProcessFileName, InitiatingProcessCommandLine
+  | order by Timestamp desc
