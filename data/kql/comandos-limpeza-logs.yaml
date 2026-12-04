@@ -1,0 +1,22 @@
+id: "comandos-limpeza-logs"
+ordem: 20261204
+post: "limpeza-logs-eventos-windows"
+titulo: "Comandos que apagam logs de eventos"
+title_en: "Commands that clear event logs"
+descricao: "Procura o wevtutil com o subcomando de limpeza, inclusive cópias renomeadas, e os cmdlets Clear-EventLog e Remove-EventLog no PowerShell, mostrando o processo que fez a chamada."
+desc_en: "Looks for wevtutil with the clear subcommand, including renamed copies, and the Clear-EventLog and Remove-EventLog cmdlets in PowerShell, showing the calling process."
+produto: "Defender XDR"
+tabela: "DeviceProcessEvents"
+tags: ["endpoint", "windows", "logs"]
+mitre:
+  - { tatica: "TA0112", tecnica: "T1685.005", nome: "Clear Windows Event Logs" }
+query: |
+  DeviceProcessEvents
+  | where Timestamp > ago(30d)
+  | where ((FileName =~ "wevtutil.exe" or ProcessVersionInfoOriginalFileName =~ "wevtutil.exe")
+          and ProcessCommandLine matches regex @"(?i)\s(cl|clear-log)\s")
+      or (FileName in~ ("powershell.exe", "pwsh.exe")
+          and ProcessCommandLine has_any ("Clear-EventLog", "Remove-EventLog"))
+  | project Timestamp, DeviceName, AccountName, AccountDomain, FileName,
+      ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+  | order by Timestamp desc

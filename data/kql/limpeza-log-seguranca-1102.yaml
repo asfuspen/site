@@ -1,0 +1,19 @@
+id: "limpeza-log-seguranca-1102"
+ordem: 20261204
+post: "limpeza-logs-eventos-windows"
+titulo: "Log de Segurança apagado (evento 1102)"
+title_en: "Security log cleared (event 1102)"
+descricao: "Lista as limpezas do log de Segurança do Windows registradas pelo evento 1102, com a máquina, a conta e a sessão de logon responsáveis."
+desc_en: "Lists Windows Security log clearings recorded by event 1102, with the machine, account and logon session responsible."
+produto: "Sentinel"
+tabela: "SecurityEvent"
+tags: ["windows", "logs"]
+mitre:
+  - { tatica: "TA0112", tecnica: "T1685.005", nome: "Clear Windows Event Logs" }
+query: |
+  SecurityEvent
+  | where TimeGenerated > ago(30d)
+  | where EventID == 1102
+  | project TimeGenerated, Computer, SubjectUserName, SubjectDomainName,
+      SubjectLogonId, SubjectUserSid, EventSourceName, Activity
+  | order by TimeGenerated desc
