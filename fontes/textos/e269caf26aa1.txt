@@ -1,0 +1,1031 @@
+Microsoft Defender for Identity alerts in Microsoft Defender format
+Summarize this article for me
+In this article
+Use this reference to review identity security alerts in the Defender format in the Microsoft Defender portal.
+Identity security alerts in Defender use both the Defender format and the classic format . The Defender format provides an alert structure that's consistent with other alerts in Defender. Both formats are based on the same underlying detections from Defender for Identity sensors, but they differ in structure, naming, and categorization.
+To identify the format of each alert, check the Detection source field on the security alerts page.
+Note
+For guidance on Classic vs Defender-format alerts and alert tuning, see Security alerts in Microsoft Defender for Identity .
+Alert name mapping
+Alert names in the XDR structure differ from the alert names in the classic structure, but alert IDs stay consistent between the two structures.
+For more information, see Security alerts in Microsoft Defender and Investigate alerts in Microsoft Defender .
+Alerts by category
+Identity security alerts in the Defender format are divided by category, or phase, as seen in a typical cyber-attack kill chain.
+Use the following links to jump directly to the relevant category and review the available alerts:
+Command and Control alerts
+Credential Access alerts
+Defense Evasion alerts
+Discovery alerts
+Execution alerts
+Impact alerts
+Initial Access alerts
+Lateral Movement alerts
+Persistence alerts
+Privilege Escalation alerts
+Command and Control alerts
+The following alerts indicate that a malicious actor might be trying to communicate with compromised systems to control them.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Suspicious DNS query from a device in the organization
+Description :
+A device in the organization performed a DNS query to a domain name which is identified as suspicious by Microsoft Threat Intelligence.
+Medium
+T1071.004
+xdr_SuspiciousActiveDirectoryDnsQuery
+Suspicious Entra Graph API query observed
+Description :
+Suspicious Entra Graph API activity was observed, originating from an IP address identified by Microsoft Threat Intelligence.
+Medium
+T1071.001
+xdr_SuspiciousEntraGraphCall
+Credential Access alerts
+The following alerts indicate that a malicious actor might be attempting to steal account names and passwords from your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+A compromised user account signed in
+Description :
+Credential stuffing led to a successful sign in, confirming an account has been compromised and accessed by an unauthorized party.
+High
+T1078
+xdr_CredentialStuffingToolObserved
+Anomalous OAuth device code authentication activity
+Description :
+An OAuth device code authentication was detected in a context that deviates from the user’s typical behavior and sign-in patterns. Device code flow is generally associated with command-line tools, IoT devices, or non-browser-based applications. This anomalous activity may indicate a potential device code phishing attack and requires immediate investigation due to the risk of unauthorized token issuance or post-authentication token abuse.
+Medium
+T1528 , T1078.004
+xdr_AnomalousDeviceCodeAuthV2
+Anomalous OAuth device code authentication activity
+Description :
+An OAuth device code authentication was detected in a context that deviates from the user’s typical behavior and sign-in patterns. Device code flow is generally associated with command-line tools, IoT devices, or non-browser-based applications. This anomalous activity may indicate a potential device code phishing attack and requires immediate investigation due to the risk of unauthorized token issuance or post-authentication token abuse.
+Medium
+T1528 , T1078.004
+xdr_AnomalousDeviceCodeAuthV3
+Anomalous token exchange following device code authentication
+Description :
+An OAuth Device Code authentication was detected in an unusual context based on user behavior and sign-in patterns. Due to the design of Device Code flows, this activity requires immediate investigation as it may indicate unauthorized token issuance or post-authentication abuse.
+High
+T1528 , T1078.004
+xdr_AnomalousDeviceCodeAuth
+Anomalous volume of failed Okta authentication attempts
+Description :
+An anomalous burst of failed Okta authentication attempts was observed for one user account from a single source IP address. The failure volume significantly exceeded the user's normal rate. This activity might indicate a brute-force or credential-stuffing attack. A subsequent successful authentication from the same source or with related attributes might indicate account compromise.
+Medium
+T1110
+xdr_OktaBruteForceAnomaly
+AS-REP roasting
+Description :
+Multiple attempts to sign in without preauthentication were detected. This behavior might indicate an Authentication Server Response (AS-REP) roasting attack, which targets the Kerberos authentication protocol, specifically accounts that have turned off preauthentication.
+High
+T1558.004
+xdr_AsrepRoastingAttack
+DCSync attack (replication of directory services)
+Description :
+A DCSync replication request was detected from {SourceIpAddress} by {SourceAccountName}. This indicates an attacker may be using Directory Replication Service (DRS) to extract password hashes from Active Directory, potentially compromising all domain credentials.
+High
+T1003.006
+xdr_DcSyncAttackDetected
+Kerberos authentication following AD CS compromise
+Description :
+A user account signed in using Kerberos with a malicious certificate. An attacker might have compromised Active Directory Certificate Services (AD CS) to issue certificates to arbitrary users, possibly including privileged accounts such as administrators.
+High
+T1078.002 , T1649
+xdr_DisruptMaliciousCertificate
+Kerberos privilege escalation using a diamond ticket
+Description :
+A Kerberos service ticket (TGS) was obtained using a suspicious ticket-granting ticket (TGT). The TGT may have been modified to grant unauthorized privileges, consistent with a diamond ticket attack.
+High
+T1558 , T1558.001
+xdr_DiamondTicketAttack
+Malicious registration of an attacker controlled MFA device
+Description :
+A new malicious Microsoft Authenticator device was registered to the account, enabling persistent attacker access through an attacker controlled MFA method.
+High
+T1556.006 , T1098.005
+xdr_MFADeviceRegistrationByKnownTA
+Malicious request of Data Protection API (DPAPI) master key
+Description :
+A request for a Data Protection API (DPAPI) master key was detected from {IPAddress}, by account {SourceAccountName}. This activity can indicate credential access, where an attacker attempts to obtain material that can decrypt protected credentials and secrets.
+High
+T1003
+xdr_MaliciousRequestOfDataProtectionAPIMasterKey
+Malicious sign in from a randomized user agent
+Description :
+A user's credentials were intercepted from an unusual user agent. This user agent has recently been observed in a sign-in pattern related to adversary-in-the-middle and password spraying attacks. We recommend that you promptly investigate this alert, as an attacker might already be using the stolen credentials to move laterally in the network.
+High
+T1539 , T1110.003 , T1110.001
+xdr_AnomalousRandomUASignIn
+Multiple failed Okta authentication attempts detected
+Description :
+Multiple failed Okta authentication attempts were detected for user {AccountUpn}. A total of {TotalFailedRequestCounts} failed attempts originated from IP address {IPAddress} within a 2 minute window. The attempts involved authentication actions {ActionType}. This activity indicates a brute force attack or credential stuffing attempt. The user agent string {UserAgent} was used across all attempts.
+High
+T1110
+xdr_OktaMultipleFailedLogons
+Multiple failed Okta sign in attempts followed by successful sign in with anomalous user behavior
+Description :
+Multiple failed sign-in attempts followed by a successful sign-in were observed for user {AccountUpn} within a short time span. The activity included high-risk properties {RiskyBehaviors}, classified by Okta as {RiskLevel}. All sign-in attempts originated from a single IP address {IPAddress}.
+High
+T1110 , T1078
+xdr_OktaMultipleFailedLogonsFollowedBySignIn
+Okta access or refresh token grant from a risky context
+Description :
+An Okta OAuth access or refresh token was successfully granted in a context flagged by Okta's threat or risk indicators. This activity might indicate unauthorized token issuance, which could allow an attacker to maintain access without reentering credentials.
+Medium
+T1528
+xdr_OktaTokenGrantsFromRiskyContext
+Okta FastPass phishing attack detected
+Description :
+A successful Okta FastPass phishing attack was detected for user {AccountUpn}. An initial phishing attempt was declined at {phishingAttemptTime}, but the compromised session {SessionId} was later used for authentication actions at {Timestamp}. The session originated from IP address {PhishingIPAddress} and was subsequently reused from {ReuseIPAddress} with user agent {ReuseUserAgent}. Risk level: {SessionReuseRisk}.
+High
+T1539 , T1550.004
+xdr_OktaFastPassPhishingAttempt
+Okta privileged role assigned to application
+Description :
+{ActorAliasName} assigned {RoleDisplayName} role to application: {ApplicationDisplayName}
+High
+T1098.003
+xdr_OktaPrivilegedRoleAssignedToApplication
+Possible account secret leak
+Description :
+A failed attempt to sign in to a user account by a credential stuffing tool was detected. The error code indicates that the secret was valid but misused. The user account's credentials might have been leaked or are in the possession of an unauthorized party.
+High
+T1078
+xdr_CredentialStuffingToolObserved
+Possible adversary-in-the-middle (AiTM) attack detected (ConsentFix)
+Description :
+A possible token theft has been detected. Threat actor tricked a user into granting consent or sharing an authorization code through social engineering or adversary-in-the-middle (AiTM) techniques. A stolen code is exchanged for access tokens. Threat actor then impersonates the user without a password or multifactor authentication (MFA). This allows unauthorized access to Microsoft 365 services and sensitive data.
+High
+T1557
+xdr_PossibleAitMConsentFix
+Possible AS-REP roasting attack
+Description :
+A suspicious Kerberos authentication request was made to accounts that do not require pre-authentication. An attacker might be performing an AS-REP roasting attack to steal passwords and gain further access into the network.
+Medium
+T1558.004
+xdr_AsrepRoastingAttack
+Possible Golden SAML attack
+Description :
+A privileged user account authenticated with characteristics that might be related to a Golden SAML attack.
+High
+T1071 , T1606.002
+xdr_PossibleGoldenSamlAttack
+Possible golden ticket attack
+Description :
+A suspicious Kerberos ticket granting service (TGS) request was observed. An attacker might be using stolen credentials of the KRBTGT account to attempt a golden ticket attack.
+High
+T1558.001
+xdr_PossibleGoldenTicketAttacks
+Possible golden ticket attack (CVE-2021-42287 exploitation)
+Description :
+A suspicious Kerberos ticket-granting ticket (TGT) containing anomalous Kerberos Privilege Attribute Certificate (PAC) was observed. An attacker may be using stolen credentials of the KRBTGT account to attempt a golden ticket attack. This alert triggers when an attacker forges or modifies a Kerberos PAC in an attempt to exploit the CVE-2021-42287 vulnerability. Successful exploitation allows attackers to escalate privileges and impersonate highly privileged accounts by causing the Key Distribution Center (KDC) to create a service ticket with a higher privilege level than that of a compromised account. The targeted domain controller is patched with KB5008380, which addresses this security bypass vulnerability.
+High
+T1558.001
+xdr_PossibleGoldenTicketAttack_SuspiciousPac
+Possible golden ticket attack (suspicious ticket)
+Description :
+A suspicious Kerberos ticket-granting service (TGS) request originating from the IP address {SourceIpAddress} has been detected. This TGS ticket request is suspected to contain a forged or modified Kerberos ticket-granting ticket (TGT). An attacker might be using stolen credentials of the KRBTGT account to attempt a golden ticket attack.
+High
+T1558.001
+xdr_PossibleGoldenTicketAttack_SuspiciousTicket
+Possible Kerberoasting attack
+Description :
+One or more suspicious Kerberos ticket-granting service requests (TGS-REQ), originating from the IP address {SourceIpAddress}, have been detected. This activity might indicate a potential Kerberoasting attack, in which an attacker requests Kerberos service tickets for accounts with Service Principal Names (SPNs) in the Active Directory. The attacker then extracts and attempts to crack the encrypted tickets offline to obtain the plaintext passwords of those accounts. These targeted accounts might have been compromised, allowing the attacker to move laterally within the organization, escalate privileges, steal data, or set up backdoors for future access and persistence.
+High
+T1558.003
+xdr_PossibleKerberoastingAttack
+Possible Kerberoasting attack following a suspicious LDAP query
+Description :
+Following a recent alert regarding a suspected Kerberoasting-related Lightweight Directory Access Protocol (LDAP) query, one or more suspicious Kerberos ticket-granting service requests (TGS-REQ) originating from the IP address {SourceIpAddress} have been detected. This activity might indicate a potential Kerberoasting attack, where an attacker enumerates accounts with Service Principal Names (that is, Kerberoastable accounts) in Active Directory and then requests Kerberos service tickets for these accounts. The attacker then extracts and attempts to crack the encrypted tickets offline to obtain the plaintext passwords of those accounts.
+High
+T1558.003 , T1087.002
+xdr_PossibleKerberoastingFollowingSuspiciousLdapQuery
+Possible Kerberoasting attack using a stealthy LDAP search
+Description :
+One or more stealthy Lightweight Directory Access Protocol (LDAP) queries exposing Service Principal Names (SPNs), followed by suspicious Kerberos ticket-granting service requests (TGS-REQ) originating from the IP address {SourceIpAddress}, have been detected. This activity might indicate an attacker's attempt at a stealthier Kerberoasting attack by avoiding the use of the '(servicePrincipalName=*)' LDAP query filter.
+High
+T1558.003 , T1087.002
+xdr_PossibleStealthyLdapKerberoastingAttack
+Possible Kerberos key list attack
+Description :
+One or more suspicious Kerberos ticket-granting service (TGS) requests originating from the IP address {SourceIpAddress} have been detected. An attacker might be using stolen credentials of a read-only domain controller (RODC)-owned KRBTGT account to carry out a Kerberos key list attack. As part of this attack, the attacker forges an RODC golden ticket for a targeted account and then sends a specially crafted Kerberos TGS request containing the forged ticket. In response, the attacker may obtain the targeted account's long-term secret (for example, NT hash).
+High
+T1558.001
+xdr_PossibleKerberosKeyListAttack
+Possible NetSync attack
+Description :
+NetSync is a module in Mimikatz, a post-exploitation tool, that requests the password hash of a target device's password by pretending to be a domain controller. An attacker might be performing malicious activities inside the network using this feature to gain access to the organization's resources.
+High
+T1003.006
+xdr_PossibleNetsyncAttack
+Possible OAuth code theft detected through consent abuse
+Description :
+A possible OAuth authorization code theft has been detected. Threat actors tricked a user into granting consent or sharing an authorization code through social engineering or adversary-in-the-middle (AiTM) techniques. A stolen code is exchanged for access tokens. Threat actors then impersonate the user without a password or multifactor authentication (MFA). This allows unauthorized access to Microsoft 365 services and sensitive data.
+High
+T1557
+xdr_PossibleOauthCodeTheft
+Possible overpass-the-hash attack
+Description :
+A possible overpass-the-hash attack was detected. In this type of attack, an attacker uses the NT hash of a user account or other Kerberos keys to obtain Kerberos tickets, which allows unauthorized access to network resources.
+High
+T1550.002
+xdr_PossibleOverPassTheHash
+Possible service principal account secret leak
+Description :
+A failed attempt to sign in to a service principal account by a credential stuffing tool was detected. The error code indicates that the secret was valid but misused. The service principal account's credentials might have been leaked or are in the possession of an unauthorized party.
+Medium
+T1078
+xdr_CredentialStuffingToolObserved
+Possible use of a stolen session cookie
+Description :
+An active user session was observed across different environments with inconsistent user-agent, network, or location attributes. This anomaly may indicate unauthorized session reuse and should be investigated for potential account compromise.
+High
+T1550.001 , T1539 , T1078.004
+xdr_StolenSessionArtifactReplay
+Possibly compromised service principal account signed in
+Description :
+A possibly compromised service principal account signed in. A credential stuffing attempt was successfully authenticated, indicating that the service principal account's credentials might have been leaked or are in the possession of an unauthorized party.
+High
+T1078
+xdr_CredentialStuffingToolObserved
+Possibly compromised service principal account signed in
+Description :
+A possibly compromised service principal account signed in. An automated tool used for discovery successfully logged into a service principal account, indicating that the service principal account's credentials might have been leaked or are in the possession of an unauthorized party.
+High
+T1078
+xdr_DiscoveryToolObserved
+Possibly compromised user account signed in
+Description :
+A possibly compromised user account signed in. An automated tool used for discovery successfully logged into a user account, indicating that the user account's credentials might have been leaked or are in the possession of an unauthorized party.
+High
+T1078
+xdr_DiscoveryToolObserved
+SailPoint ISC suspected brute-force attack
+Description :
+Multiple failed authentication attempts were detected in SailPoint Identity Security Cloud from the IP address {IPAddress}. This activity might indicate a potential brute-force attack.
+High
+T1110.001
+xdr_SailPointBruteforceAttack
+Stolen session cookie replay detected
+Description :
+An active user session was observed across different environments with inconsistent user-agent, network, or location attributes. This anomaly may indicate unauthorized session reuse and should be investigated for potential account compromise.
+High
+T1557 , T1539 , T1598
+xdr_DisruptBrowserSessionCookieTheft
+Suspected brute-force attack (Kerberos, NTLM)
+Description :
+Suspicious brute force has been detected. A threat actor might have carried out brute force on your Active Directory and possibly found passwords of users, could lead to serious security threats and data breach.
+Medium
+T1110.001
+xdr_OnPremBruteforce
+Suspected brute-force attack on Lightweight Directory Access Protocol (LDAP) authentication
+Description :
+A series of suspicious login attempts from a single device was detected against a single user account.
+Medium
+T1110.001
+xdr_LdapBindBruteforce
+Suspected Conditional Access bypass via non-compliant device
+Description :
+A sign-in was observed from non‑compliant devices where Conditional Access policies requiring device compliance were not enforced for the accessed resources. The previously compliant devices are no longer compliant, which might indicate post‑compromise changes. This pattern might be indicative of adversarial activity where an attacker degrades device compliance while continuing to sign in to targeted resources through Conditional Access bypass paths, enabling token issuance or further access. Go through the Recommendation section to immediately investigate and mitigate associated risks.
+Medium
+T1078.004
+xdr_SuspectedCABwithNonCompliantDevice
+Suspected password spray attack (Kerberos, NTLM)
+Description :
+Suspicious password spray has been detected. A threat actor might have carried out password spray on your Active Directory and possibly found passwords of users, could lead to serious security threats and data breach.
+Medium
+T1110.003
+xdr_OnPremPasswordSpray
+Suspected password spray attack on Lightweight Directory Access Protocol (LDAP) authentication
+Description :
+A single device was observed attempting logins across multiple user accounts, indicating a malicious authentication pattern.
+Medium
+T1110.003
+xdr_LdapBindBruteforce
+Suspected PetitPotam coercion attack
+Description :
+An Encrypting File System Remote Protocol (EFSRPC) request from {SourceIpAddress} coerced a targeted device to authenticate to an attacker-controlled host. This technique, known as PetitPotam, captures the machine account's NTLM authentication, which attackers can relay to other services to impersonate the machine and escalate toward domain compromise. For related background, see https://security.microsoft.com/intel-explorer/cves/CVE-2021-36942 .
+High
+T1187
+xdr_SuspectedPetitPotamCoercion
+Suspicious Active Directory Certificate Services (AD CS) machine certificate issuance abuse (ESC8)
+Description :
+A certificate request was detected for a machine account that may be inconsistent with expected enrollment behavior. This may indicate an ESC8 Active Directory Certificate Services (AD CS) abuse scenario, in which an attacker obtains a machine certificate on behalf of a victim system, potentially via NTLM relay to a vulnerable enrollment endpoint. Such a certificate can be used for authentication (e.g., Kerberos PKINIT), allowing the attacker to impersonate the machine account and gain unauthorized access to domain resources. Go through the Recommendation section to immediately investigate and mitigate associated risks.
+High
+T1649 , T1550.003
+xdr_SuspiciousAdcsEsc8MachineCertificateIssuanceAbuse
+Suspicious Active Directory Certificate Services (AD CS) machine certificate issuance over RPC (ESC11)
+Description :
+A certificate request was detected for a machine account that may be inconsistent with expected enrollment behavior. This may indicate an ESC11 Active Directory Certificate Services (AD CS) abuse scenario, in which an attacker obtains a machine certificate on behalf of a victim system, potentially via NTLM relay to the AD CS RPC interface. Such a certificate can be used for authentication (e.g., Kerberos PKINIT), allowing the attacker to impersonate the machine account and gain unauthorized access to domain resources. Go through the Recommendation section to immediately investigate and mitigate associated risks.
+High
+T1649 , T1550.003
+xdr_SuspiciousAdcsEsc11MachineCertificateIssuanceAbuse
+Suspicious Certificate Authority (CA) certificate and private key theft
+Description :
+A suspicious export of an Active Directory Certificate Services (AD CS) certificate authority certificate and private key was detected. Access to the CA private key may allow an attacker to forge authentication certificates, impersonate privileged identities, and maintain persistent access.
+High
+T1649
+xdr_CertificateAuthorityCertificateAndPrivateKeyTheft
+Suspicious creation of ESXi group
+Description :
+A suspicious VMWare ESXi group was created in the domain. This might indicate that an attacker is trying to get more permissions for later steps in an attack.
+High
+T1098
+xdr_SuspiciousUserAdditionToEsxGroup
+Suspicious DMSA related activity detected
+Description :
+A suspicious Delegated Managed Service Account (DMSA) related activity was detected. This may indicate a compromised managed account or an attempt to exploit a DMSA account.
+High
+T1555
+xdr_SuspiciousDmsaAction
+Suspicious email app consent grant
+Description :
+A suspicious email application consent grant has been detected from a possibly compromised user account. An attacker might have leveraged the illicit consent grant to use the legitimate email application for unauthorized access to and collection of user data, persistence, or to maliciously send email on behalf of the user.
+Medium
+T1110.004 , T1110.003
+xdr_MfaTamperingAndEmailSoftwareAbuse
+Suspicious Entra account enablement after disruption
+Description :
+An account that was previously disabled as part of a disruption or containment action was subsequently re‑enabled. This behavior is highly suspicious and may indicate an attempt by a threat actor to restore access to a compromised identity or bypass containment measures.
+High
+T1098
+xdr_SuspiciousAccountEnabled
+Suspicious Golden gMSA related activity
+Description :
+A suspicious read activity was made to sensitive group Managed Service Account (gMSA) objects, which could be associated with a threat actor trying to leverage the Golden gMSA attack.
+High
+T1555
+xdr_SuspiciousGoldenGmsaActivity
+Suspicious Kerberos authentication (AP-REQ)
+Description :
+A suspicious Kerberos application request (AP-REQ) was detected. An attacker might be using stolen credentials of a service account to attempt a silver ticket attack. In this kind of attack, an attacker forges a service ticket (Ticket Granting Service or TGS) for a specific service within a network, which allows the attacker to access that service without needing to interact with the domain controller after the initial compromise.
+High
+T1558.002
+xdr_SuspiciousKerberosApReq
+Suspicious Kerberos authentication (AS-REQ)
+Description :
+A suspicious Kerberos authentication request (AS-REQ) for a ticket-granting ticket (TGT) was observed. This anomalous TGT request is suspected to have been specially crafted by an attacker. The attacker might be using stolen credentials to leverage this attack.
+Medium
+T1550 , T1558
+xdr_SusKerberosAuth_AsReq
+Suspicious Kerberos authentication (TGS-REQ)
+Description :
+A suspicious Kerberos ticket-granting service (TGS) ticket request has been observed. This anomalous TGS request is suspected to have been specially crafted by an attacker, possibly using a malicious tool. The attacker might also be using stolen credentials to carry out this attack. Anomalous Kerberos TGS requests are commonly observed in various attack techniques, including Kerberoasting, remote code execution (RCE), credential dumping, among others.
+Medium
+T1550 , T1558
+xdr_SusKerberosAuth_TgsReq
+Suspicious Kerberos authentication (TGT request using TGS-REQ)
+Description :
+A suspicious Kerberos ticket-granting service request (TGS-REQ) involving the Service for User to Self (S4U2self) extension was observed. This anomalous TGS request is suspected to have been specially crafted by an attacker. S4U2self is an extension that allows a service to obtain a Kerberos service ticket on behalf of another user, for itself. Successful authentication using this extension-when targeting the krbtgt service-can result in valid TGTs being issued on behalf of the targeted user.
+Medium
+T1550 , T1558
+xdr_SusKerberosAuth_S4U2selfTgsReq
+Suspicious Kerberos PKINIT authentication (AS-REQ)
+Description :
+A suspicious Kerberos Public Key Cryptography for Initial Authentication (PKINIT) request for a ticket-granting ticket (TGT) was observed. This activity may indicate that an unauthorized certificate is being used to authenticate as the affected account.
+Medium
+T1649 , T1558
+xdr_SusKerberosPkinitAuth_AsReq
+Suspicious Kerberos ticket authorization data
+Description :
+A Kerberos service ticket request contained anomalous authorization data in the presented ticket. This might indicate that a Kerberos ticket was forged or modified to impersonate an account or obtain unauthorized privileges, as in golden or diamond ticket attacks.
+High
+T1558 , T1558.001
+xdr_AnomalousKerberosTicket
+Suspicious login attempt using possibly compromised account certificate
+Description :
+A suspicious login attempt using a possibly compromised account certificate has been observed. Previous attempts most likely have already occurred to steal or add the certificate to the service principal so the threat actor could use it in the future. The threat actor might have compromised the Entra service account certificate and used it for service principal account sign-in. If not mitigated, a compromised service principal account sign-in on an Entra service could lead to privilege escalation, account takeover, credential exposure, and unauthorized access to proprietary data and files.
+High
+T1649
+xdr_SuspiciousLoginWithExchange
+Suspicious NTLM authentication
+Description :
+One or more suspicious NTLM authentication attempts originating from the IP address {SourceIpAddress} have been detected. This anomalous NTLM authentication activity is suspected to have been specially crafted by an attacker, possibly as part of an attack involving a malicious tool. The attacker might also be using stolen credentials to carry out this attack. Anomalous NTLM behavior is commonly observed in various attack techniques, including pass-the-hash, reconnaissance, brute-force, remote code execution (RCE), and others.
+Medium
+T1550.002 , T1087.002
+xdr_SuspiciousNtlmAuthentication
+Suspicious on-prem account enablement after disruption
+Description :
+An account that was previously disabled as part of a disruption or containment action was subsequently re‑enabled. This behavior is highly suspicious and may indicate an attempt by a threat actor to restore access to a compromised identity or bypass containment measures.
+High
+T1098
+xdr_SuspiciousAccountEnabled
+Suspicious OS switch sign-in
+Description :
+An unexpected change in operating system is observed during a user sign‑in while the client profile remains consistent. Such shifts are uncommon for stable environments. This might indicate token replay, session hijacking, or authentication artifact reuse from a different platform. A potential identity compromise might be in progress through anomalous changes in the user’s device context. Go through the Recommended Action section to immediately investigate and mitigate associated risks.
+Medium
+T1078
+xdr_SuspiciousOsSwitchSignIn
+Suspicious registration of a new Authenticator MFA method
+Description :
+A new Microsoft Authenticator device was registered for a user account that Microsoft Defender classified as very high risk. This activity might indicate that an attacker who compromised the account registered their own device to maintain persistent MFA access, allowing continued authentication even after a password reset.
+Medium
+T1556.006 , T1098.005
+xdr_MFAMethodAddition
+Suspicious registration of a new Email MFA method
+Description :
+An email MFA method was added or changed for a user account that Microsoft Defender classified as very high risk. This activity might indicate that an attacker who compromised the account added their own email address as an MFA method to maintain persistent access and enable self-service password reset abuse.
+Medium
+T1556.006 , T1098.005
+xdr_MFAMethodAddition
+Suspicious registration of a new Phone MFA method
+Description :
+A phone MFA method was added or changed for a user account that Microsoft Defender classified as very high risk. This might indicate that an attacker who compromised the account registered their own phone number as an MFA method to maintain persistent access and bypass future MFA challenges. Unauthorized MFA changes on a high-risk account can enable long-term account takeover.
+Medium
+T1556.006 , T1098.005
+xdr_MFAMethodAddition
+Suspicious SAM Account Name Change
+Description :
+Detected a suspicious change of the SAM account name, which may indicate an attempt to exploit Kerberos authentication via NTP time manipulation (Timeroasting). This technique can allow attackers to brute-force or replay Kerberos tickets, leading to credential compromise and lateral movement.
+Medium
+T1110.001 , T1558.003
+xdr_SuspiciousChangeOfSamName
+Suspicious sign in with CSRF speedbump trigger
+Description :
+Microsoft Entra ID detected a successful risky sign-in following CSRF (cross-site request forgery) speedbump trigger alert. This typically occurs when the sign-in flow deviates from expected browser behavior, such as session or cookie inconsistencies, missing or invalid forged tokens, or rapid automated request patterns.
+Medium
+T1557 , T1185
+xdr_CsrfSpeedbumpToRiskyLogin
+Suspicious sign-in via Temporary Access Pass
+Description :
+This detection identifies a suspicious sign-in using a Temporary Access Pass (TAP) where the admin who created the TAP had suspicious sign-in activity prior to TAP creation. This pattern may indicate an attacker compromised a privileged admin, created a TAP for a target user, and used it to gain access while bypassing MFA. Prompt investigation is recommended.
+Medium
+T1078.004 , T1550
+xdr_AnomalousSignInViaTemporarayAccessPass
+User exhibiting spike in distinct application-resource access combinations
+Description :
+A user account was observed interacting with an unusually high number of distinct cloud application‑resource combinations within a short time period and running uncommon cloud application actions. The observed activity corresponds to sign‑ins flagged as risky where multifactor authentication (MFA) was satisfied using a stored credential, and where the account password hasn't been updated recently. An increase in the diversity of accessed application‑resource combinations under these authentication conditions might reflect abnormal cloud service interaction patterns and should be reviewed.
+Medium
+T1087
+xdr_SpikeAppResourceInSignIns
+User identity risk elevated based on defender risk assessment
+Description :
+Microsoft Defender detected increased identity risk for this user through correlated behavioral analysis and alert signals. The observed activity may indicate account compromise and should be investigated.
+High
+T1110.003 , T1110.004 , T1528 , T1539
+xdr_DisruptDefenderHighUserRisk
+User sign‑in from shared client infrastructure exhibiting anomalous activity
+Description :
+A suspicious shared client infrastructure activity has been observed. The suspicious sign‑in activity came from a client infrastructure with an unusual spike in distinct users and accessed resources. Repeated multifactor authentication (MFA) failures were followed by a successful MFA sign‑in, suggesting persistent authentication attempts from shared or automated infrastructure and potential account compromise. Go through the Recommended Action section to immediately investigate and mitigate associated risks.
+Medium
+T1078
+xdr_SuspiciousSharedClientInfraActivity
+Defense Evasion alerts
+The following alerts indicate that a malicious actor might be attempting to evade detection in your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Attempt to disable Defender for Identity service principal observed
+Description :
+An actor attempted to disable or impair the security application responsible for generating identity and authentication alerts. This behavior is consistent with adversaries seeking to evade detection after initial access, maintain persistence, or disrupt monitoring by modifying, stopping, or uninstalling security services. Such activity often occurs following credential compromise, privilege escalation, or lateral movement.
+High
+T1562.001
+xdr_SuspectedMDITampering
+Skipped MFA on remembered device from uncommon ISP sign-in
+Description :
+A suspicious Microsoft Entra sign-in from an internet service provider (ISP) the account hasn't used in the past 30 days skipped multi-factor authentication (MFA) on a remembered device. This indicates that an attacker might have used a stolen persistent cookie replayed from the attacker's infrastructure instead of the user's normal network. It's important to investigate and mitigate this urgently because skipped MFA could lead to potential security risks such as unauthorized access, session hijacking, and data breach.
+Medium
+T1550.004 , T1078.004
+xdr_SuspiciousMfaSkip
+Suspicious access denial to view primary group ID of an object
+Description :
+An access control list (ACL) denied access to view the primary group ID of an object. An attacker might have compromised a user account and is looking to hide the group of a backdoor user.
+Medium
+T1564.002
+xdr_SuspiciousDenyAccessToPrimaryGroupId
+Discovery alerts
+The following alerts indicate that a malicious actor might be attempting to gather information about your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Anomalous Samr activity (Preview)
+Description :
+Anomalous Security Account Manager Remote (SAMR) protocol activity detected, indicating potential discovery attempts within the network. An attacker might be attempting to bypass security controls for discovery.
+Medium
+T1069 , T1087
+xdr_SamrReconnaissanceSecurityAlert
+Discovery tool was observed
+Description :
+A failed attempt to sign in to a user account by a tool used for discovery was detected. An attacker might be performing discovery activities in preparation for an attack.
+High
+T1087
+xdr_DiscoveryToolObserved
+Okta sync service principal enumerated
+Description :
+A suspicious LDAP (Lightweight Directory Access Protocol) enumeration to find the Okta sync service account was detected. This behavior might indicate that a user account has been compromised and an attacker is using it to carry out malicious activities.
+High
+T1087.002
+xdr_OktaSyncServicePrincipalEnumeration
+Possible Active Directory Certificate Services enumeration
+Description :
+One or more potential Active Directory Certificate Services (AD CS) enumeration activities originating from the IP address {SourceIpAddress} have been detected. This enumeration might indicate an attacker's reconnaissance within the organization, potentially searching for AD CS vulnerabilities or misconfigurations, which could enable subsequent attack stages such as ESC techniques.
+Medium
+T1649 , T1087
+xdr_PossibleActiveDirectoryCertificateServicesEnumeration
+Possible Active Directory enumeration via ADWS
+Description :
+One or more potential Active Directory (AD) enumeration activities via Active Directory Web Services (ADWS) have been detected. This enumeration might indicate an attacker's reconnaissance within the organization, potentially enabling subsequent stages of attacks.
+Medium
+T1087.002 , T1069.002 , T1615
+xdr_PossibleActiveDirectoryEnumerationAdws
+Possible Kerberoasting LDAP reconnaissance
+Description :
+One or more suspicious Kerberoasting-related Lightweight Directory Access Protocol (LDAP) discovery activities originating from the IP address {SourceIpAddress} have been detected. This activity might indicate a potential Kerberoasting attack, where an attacker enumerates accounts with Service Principal Names (that is, Kerberoastable accounts) in Active Directory and then requests Kerberos service tickets for these accounts. The attacker then extracts and attempts to crack the encrypted tickets offline to obtain the plaintext passwords of those accounts. These targeted accounts might have been compromised, allowing the attacker to move laterally within the organization, escalate privileges, steal data, or set up backdoors for future access and persistence. Investigate immediately to mitigate the associated security risks.
+High
+T1087.002 , T1558.003
+xdr_PossibleKerberoastingLdapRecon
+Possible SPN enumeration via ADWS
+Description :
+One or more potential Service Principal Name (SPN) scanning activities via Active Directory Web Services (ADWS) have been detected. This enumeration might indicate an attacker's reconnaissance within the organization and could be used in attacks such as Kerberoasting.
+Medium
+T1087.002
+xdr_PossibleSpnEnumerationAdws
+Possible SPN enumeration via LDAP
+Description :
+One or more potential Service Principal Name (SPN) scanning activities via Lightweight Directory Access Protocol (LDAP), originating from the IP address {SourceIpAddress}, have been detected. This enumeration might indicate an attacker's reconnaissance within the organization and could be used in attacks such as Kerberoasting.
+Medium
+T1087.002
+xdr_PossibleSpnEnumerationLdap
+Suspected account enumeration (Kerberos, NTLM, AD FS)
+Description :
+Suspected account enumeration has been detected. A threat actor may have enumerated accounts in Active Directory to identify and map out weaknesses or vulnerabilities. If not mitigated, this activity can lead to serious security threats and data breach.
+Medium
+T1087.002
+xdr_SuspectedAccountEnumeration
+Suspicious addition of device on-premises
+Description :
+A suspicious addition of device on-premises has been observed. This could pose several risks such as compliance issues, unauthorized access to sensitive or confidential work-related data or intellectual property, malware or phishing attack, or data breach. Investigate immediately to mitigate associated security risks.
+High
+T1098.005
+xdr_SuspiciousAdditionOfOnPremDevice
+Suspicious LDAP query
+Description :
+A suspicious Lightweight Directory Access Protocol (LDAP) query associated with a known attack tool was detected. An attacker might be performing reconnaissance for later steps.
+High
+T1087.002
+xdr_SuspiciousLdapQuery
+Suspicious LDAP query targeting sensitive attributes
+Description :
+A suspicious LDAP query containing sensitive attributes that are uncommon for the source device has been detected in Active Directory. Attackers might be attempting to determine and plan their lateral movement in the domain. Active Directory LDAP attribute queries are used by attackers to gain critical information about the domain environment.
+Medium
+T1087.002 , T1069.002
+xdr_SuspiciousSensitiveAttributeLdapQuery
+Suspicious Server Message Block (SMB) enumeration from untrusted host
+Description :
+Suspicious SMB session enumeration targeting the MDI sensor. This indicates adversary reconnaissance aimed at identifying active user sessions on the host.
+Medium
+T1049
+xdr_SmbSessionEnumeration
+Execution alerts
+The following alerts indicate that a malicious actor might be attempting to run malicious code in your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Suspicious remote service installation
+Description :
+A suspicious service installation was detected. This service was created to execute potentially malicious commands. An attacker might be using stolen credentials to leverage this attack. This might also indicate that a pass-the-hash attack was used.
+Medium
+T1569.002
+xdr_SuspiciousRemoteServiceInstallation
+Impact alerts
+This section describes alerts indicating that a malicious actor might be attempting to manipulate, interrupt, or destroy your systems and data in your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Newly created user performed organization branding change
+Description :
+A newly created user account performed an organization branding change shortly after account creation. This behavior may indicate malicious use of attacker-controlled accounts with elevated privileges to perform tenant defacement or unauthorized configuration changes.
+High
+T1491.001 , T1136.003 , T1098.003
+xdr_SuspiciousBrandingChangesByNewUser
+Suspicious bulk user deletion via scripted activity
+Description :
+A high volume of user deletion operations was detected from a single account within a short time window using a Python-based user agent. This behavior is consistent with an attacker using automated scripting to mass-delete user accounts after gaining administrative access, potentially causing widespread disruption to organizational identity infrastructure. Attackers may leverage stolen credentials or compromised service principals to delete users in bulk, disrupting business operations and removing evidence of previously compromised accounts.
+Medium
+T1531
+xdr_SuspiciousBulkUserDeletion
+Initial Access alerts
+The following alerts indicate that a malicious actor might be attempting to gain initial access to your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Account compromised following a password-spray attack
+Description :
+A user was signed in from an unusual location and browser during a password spray attack. An attacker might have compromised the user account for unauthorized access to the network. We recommend prompt investigation to mitigate potential security risks.
+Medium
+T1078.004 , T1110.003
+xdr_PasswordSprayToSuccessfulLogon
+Failed credential abuse attempt in Entra ID authentication
+Description :
+A failed authentication attempt was detected that aligns with patterns commonly associated with credential abuse or identity attacks. This activity may indicate an attempt to use advanced attack techniques targeting identity infrastructure.
+Low
+T1078.004
+xdr_SuspiciousEntraFailedAuthentication
+Malicious ADFS authentication
+Description :
+A domain-joined account signed in using Active Directory Federation Services (ADFS) from a malicious IP address. An attacker might have stolen a user's credentials and is using it to move laterally in the organization.
+High
+T1078
+xdr_DisruptMaliciousIp
+Okta anomalous privileged account authentication
+Description :
+An anomalous authentication was detected for the privileged Okta account {ActorAliasName}. This activity might indicate unauthorized access to an administrative account, which might enable changes to users, applications, or identity settings. Legitimate changes in location, device, network, or sign-in behavior can also produce anomalous authentication signals.
+Medium
+T1078.004
+xdr_OktaAnomalousAdminAuthentication
+Okta anonymous user access
+Description :
+Anonymous User access was detected.
+High
+T1078
+xdr_OktaAnonymousUserAccess
+Potential credential abuse in Entra ID authentication
+Description :
+A successful authentication attempt was detected that aligns with patterns commonly associated with credential abuse or identity attacks. This activity may indicate an attempt to use advanced attack techniques targeting identity infrastructure.
+High
+T1078.004
+xdr_SuspiciousEntraAuthentication
+Suspicious account sign-in and configuration changes
+Description :
+Suspicious sign-in and configuration changes have been observed from this account. This behavior might indicate that the user account was compromised and is being used for malicious activities.
+Low
+T1078.001
+xdr_SuspiciousSignInAndUserTampering
+Suspicious Entra Connect account authentication
+Description :
+A suspicious authentication by an Entra Connect account originating from the IP address {SourceIpAddress} was detected. This authentication is anomalous because it does not match typical Entra Connect activity and is therefore suspected to originate from a non-Entra Connect server. This might indicate that the Entra Connect account has been compromised and is being used by an attacker to leverage its permissions for attacks such as DCSync.
+High
+T1078 , T1556.007
+xdr_SuspiciousEntraConnectAccountAuthentication
+Suspicious Entra cookie request from suspicious IP address
+Description :
+A successful sign-in originating from a threat intelligence (TI)-associated IP address attempted to request a Primary Refresh Token (PRT) cookie in Microsoft Entra. This activity may indicate an attacker-controlled host attempting to abuse PRT authentication.
+Medium
+T1078.001
+xdr_SuspiciousEntraSignIn
+Suspicious Graph API request made from Entra ID sync application
+Description :
+An unexpected Graph API request made by Entra ID synchronization service application was detected. This behavior might indicate that the application was compromised and is being used for malicious activities. Go through the recommended actions to investigate immediately and mitigate associated risks.
+Medium
+T1087 , T1069
+xdr_SuspiciousConnectSyncProvisioningGraphAPIActivity
+Suspicious sign-in from an unusual user agent and IP address
+Description :
+A successful sign-in using an uncommon user agent and a potentially malicious IP address was detected in Microsoft Entra. This activity may indicate a password spray or credential stuffing attack originating from the attacker-controlled IP, or in rare cases, a compromised account being used for unauthorized access.
+Medium
+T1078.001
+xdr_SuspiciousEntraSignIn
+Suspicious sign-in from an unusual user agent and IP address using device code flow
+Description :
+A successful sign-in was detected using an uncommon or atypical user agent combined with a potentially risky IP address. This pattern is frequently associated with password spray, credential stuffing, or other unauthorized authentication attempts originating from attacker-controlled infrastructure. In some cases, it may also indicate the use of compromised credentials for unauthorized access.
+Medium
+T1078.001
+xdr_SuspiciousEntraSignIn
+Suspicious sign-in from an unusual user agent and IP address using PowerShell
+Description :
+A successful sign-in was detected using an uncommon or atypical user agent combined with a potentially risky IP address. This pattern is frequently associated with password spray, credential stuffing, or other unauthorized authentication attempts originating from attacker-controlled infrastructure. In some cases, it may also indicate the use of compromised credentials for unauthorized access.
+Medium
+T1078.001
+xdr_SuspiciousEntraSignIn
+Suspicious sign-in made to an admin account
+Description :
+An admin account sign-in was performed in a suspicious manner. This behavior might indicate that a user account was compromised and is being used for malicious activities.
+Low
+T1078.001
+xdr_SuspiciousAdminAccountSignIn
+Suspicious sign-in made using a malicious certificate
+Description :
+A user signed in to the organization using a malicious certificate. This behavior might indicate that a user account was compromised and is being used for malicious activities, and that a malicious domain with AAD Internals certificate is registered in the organization.
+High
+T1078.001
+xdr_SignInUsingMaliciousCertificate
+Suspicious sign-in observed from Entra ID sync application
+Description :
+A suspicious sign-in from the Entra ID synchronization service application has been detected. This behavior might indicate that the application was compromised and is being used for malicious activities. Go through the recommended actions to investigate immediately and mitigate associated risks.
+Medium
+T1078.001
+xdr_SuspiciousConnectSyncProvisioningSignIn
+Suspicious sign-in observed from Entra ID sync application to an uncommon resource app
+Description :
+A suspicious sign-in from the Entra ID synchronization service application to an uncommon resource application has been detected. This behavior might indicate that the application was compromised and is being used for malicious activities. Go through the recommended actions to investigate immediately and mitigate associated risks.
+Medium
+T1078.001
+xdr_SuspiciousConnectSyncProvisioningSignIn
+Suspicious sign-in observed to Entra ID sync application using an uncommon user agent
+Description :
+A suspicious sign-in from the Entra ID synchronization service application using an uncommon user agent has been detected. This behavior might indicate that the application was compromised and is being used for malicious activities. Go through the recommended actions to investigate immediately and mitigate associated risks.
+Medium
+T1078.001
+xdr_SuspiciousConnectSyncProvisioningSignIn
+Suspicious sign-in to a web app following MFA phone number tampering activity
+Description :
+A suspicious sign-in to a web app was observed following configuration changes in a user account. This behavior might indicate that the user account was compromised and is being used for malicious activities.
+High
+T1078.001
+xdr_MfaPhoneNumberTamperingToSuspiciousWebAppSignIn
+Suspicious sign-in to Microsoft Sentinel app made using Entra ID sync account
+Description :
+A Microsoft Entra ID Connect sync account signed in to a Microsoft Sentinel resource in an unusual manner. This behavior might indicate that a user account was compromised and is being used for malicious activities.
+Low
+T1078.001
+xdr_SuspiciousMicrosoftSentinelAccessByEntraIdSyncAccount
+Suspicious tool used by a Microsoft Entra Sync account
+Description :
+A suspicious authentication to a Microsoft Entra ID account typically used for syncing operations was detected. This behavior might indicate that a user account has been compromised and an attacker is using it to carry out malicious activities.
+High
+T1078.004
+xdr_SuspiciousToolSyncAccountSignIn
+Suspicious user agent sign-in on Microsoft Entra
+Description :
+A suspicious user agent signed-in on Microsoft Entra. This might indicate that the user account was compromised and is being used for malicious activities.
+Medium
+T1078.001
+xdr_SuspiciousEntraSignIn
+Suspicious user configuration change activity from Entra ID sync application
+Description :
+A suspicious user configuration change from the Entra ID synchronization service application has been observed. This behavior might indicate that the application was compromised and is being used for malicious activities. Go through the recommended actions to investigate and mitigate associated risks immediately.
+Medium
+T1078.001
+xdr_ConnectSyncProvisioningNonSyncActivity
+Sync account risky sign-in to an uncommon app
+Description :
+A Microsoft Entra ID Connect sync account that signed in to a risky session performed unusual activities. This behavior might indicate that a user account was compromised and is being used for malicious activities.
+High
+T1078.001
+xdr_RiskyEntraIDSyncAccount
+Lateral Movement alerts
+The following alerts indicate that a malicious actor might be attempting to move between resources or identities in your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Possible authentication silo bypass
+Description :
+A possible attempt to bypass authentication silo policies and authenticate against a silo-protected service was detected on this device.
+High
+T1550
+xdr_PossibleAuthenticationSiloBypass
+Possible takeover of a Microsoft Entra seamless SSO account
+Description :
+A Microsoft Entra seamless SSO (single sign-on) account object, AZUREADSSOACC, was modified suspiciously. An attacker might be moving laterally from the on-premises environment to the cloud.
+High
+T1556
+xdr_SuspectedAzureSsoAccountTakeover
+Suspected pass-the-ticket attack
+Description :
+A Pass-the-Ticket (PtT), also known as a ticket replay attack, has been detected on this account. A ticket for the account {SourceAccountName} originating from the device {TargetDeviceName} has been re-used on the device {DeviceName}. In this attack, a threat actor steals a valid Kerberos authentication ticket and reuses it to access other devices across the network. By replaying the stolen ticket, the threat actor can impersonate the user, move through the network, and escalate privileges without needing the account password.
+Medium
+T1550
+xdr_PassTheTicketAttack
+Suspicious authentication attempt
+Description :
+A suspicious authentication attempt has been observed. This anomalous authentication request is suspected to have been specially crafted by an attacker. The attacker might be using stolen hash or clear text password for authentication, possibly leveraging pass-the-hash or over-pass-the-hash attack. Investigate immediately to protect the account and organization from security breach.
+Medium
+T1550.002
+xdr_SuspiciousAuthAttempt
+Suspicious Kerberos SPN request
+Description :
+A suspicious Kerberos SPN request has been observed. This anomalous request is suspected to have been specially crafted by an attacker. The attacker might be using stolen credentials from a compromised user and is leveraging them for a Kerberoasting attack.
+Medium
+T1558.003
+xdr_SuspiciousAuthAttempt
+Suspicious resource-based constrained delegation (RBCD) authentication
+Description :
+A Kerberos authentication pattern consistent with Resource-Based Constrained Delegation (RBCD) abuse was detected. The account '{DelegatingMachine}' requested a Kerberos service ticket to '{ServiceName}' while impersonating user '{SourceAccountName}' via delegation. RBCD abuse is a sophisticated attack technique that allows an attacker to impersonate users when accessing services hosted on a targeted account. This behavior might indicate an attacker's attempt to achieve lateral movement, privilege escalation, and establish persistence within the organization.
+Medium
+T1558
+xdr_SuspiciousRBCDAuthentication
+Suspicious SMB NTLM authentication attempt
+Description :
+A suspicious Server Message Block (SMB) NTLM (New Technology LAN Manager) authentication attempt was observed from {SourceIpAddress} IP address. An attacker might have specially-crafted this anomalous authentication request using stolen credentials. This might also indicate a pass-the-hash attack or a brute-force attack, a potential security breach, or compromise within your network.
+Medium
+T1021.002
+xdr_SuspiciousSmbNtlmAuthenticationAttempt
+Persistence alerts
+The following alerts indicate that a malicious actor might be attempting to maintain a foothold in your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Guest user account promoted to member
+Description :
+A guest (external) user account was promoted to a member (internal) account. Guest accounts typically have restricted access, while member accounts are treated as internal users and may inherit broader permissions, access to resources, and eligibility for privileged roles. This can also be abused by adversaries to escalate privileges, bypass external access restrictions, or establish persistence within the tenant.
+Medium
+T1098
+xdr_GuestToMemberPromotion
+Malicious registration of a device with strong MFA
+Description :
+A new Microsoft Authenticator device was registered to the account shortly after compromise, enabling persistent attacker access through an attacker controlled MFA method.
+High
+T1556.006 , T1098.005
+xdr_MFADeviceRegistrationByCompromisedUser
+Multifactor authentication method added for a privileged Okta account
+Description :
+A new multifactor authentication method was registered for {TargetAliasName}, a privileged Okta account. This activity might indicate that an attacker who compromised the account registered their own authenticator to maintain persistent access, allowing continued sign-in even after a password reset. Privileged accounts also enroll new authenticators for legitimate reasons, such as replacing a lost or upgraded device, so confirm whether the enrollment was expected.
+Medium
+T1556.006
+xdr_OktaPrivilegedAccountMfaAdded
+Okta privileged API token created
+Description :
+{ActorAliasName} created an API token. If stolen, it can grant the attacker access with the user's permission.
+High
+T1078.004
+xdr_OktaPrivilegedApiTokenCreated
+Okta privileged API token updated
+Description :
+{ActorAliasName} updated a Privileged API token Configuration to be more promiscuous. If stolen, it can grant the attacker access with the user's permission.
+High
+T1078.004
+xdr_OktaPrivilegedApiTokenUpdated
+Password of a privileged Okta account was reset by another account
+Description :
+Another identity reset the password for {TargetAliasName}, a privileged Okta account. This activity might indicate unauthorized administrative access and an attempt to take control of the privileged account. Unauthorized control of this account might provide access to its assigned roles and associated resources. Administrators and help desk staff also reset passwords for legitimate reasons, such as recovering a locked-out account, so confirm whether the reset was requested.
+Medium
+T1098
+xdr_OktaPrivilegedAccountPasswordReset
+Reciprocal Temporary Access Pass creation between users
+Description :
+Two users created Temporary Access Passes (TAPs) for each other within a short time window. This behavior may indicate a compromised account establishing circular persistence by using TAP credentials and then removing traces of the temporary credential.
+High
+T1098
+xdr_ReciprocalTAPCreationViaGraphAPI
+Secondary identity provider added in Okta
+Description :
+{ActorAliasName} added a secondary identity provider (IdP) in Okta. This activity might establish an unauthorized federation trust that enables persistent access or unauthorized account provisioning.
+High
+T1484.002 , T1556
+xdr_OktaSecondaryIdpAdded
+Shadow credentials added to account
+Description :
+A shadow credential injection has been detected on the account. This could be an indication of persistence or lateral movement. Attackers inject shadow credentials to Active Directory (AD) accounts to gain or maintain access to the account they're hacking.
+High
+T1098
+xdr_ShadowCredentialsAttack
+Shadow Credentials Added to Account and Used for Authentication
+Description :
+An account had shadow credentials injected into it, and they have been used for authentication. When this happens, attackers could bypass traditional credential theft methods to gain persistent access to a user account. Aside from persistence, this could also be an indication of lateral movement.
+High
+T1098
+xdr_ShadowCredentialsAttack
+Suspicious addition of ACL on-premises
+Description :
+Suspicious addition of ACL on-premises has been observed. This can lead to unauthorized access, gaining elevated permissions, account and resource compromise, lateral movement, among others. Investigate immediately to mitigate associated security risks.
+High
+T1098
+xdr_SuspiciousAdditionOfAcl
+Suspicious addition of alternative phone number
+Description :
+A new alternative phone number was added for a user or users in a suspicious way. An attacker might have done this to manipulate multi-factor authentication and leverage mobile phone authentication to fraudulently gain persistence in the organization.
+Medium
+T1556.006
+xdr_SuspiciousMFAAddition
+Suspicious addition of default third‑party MFA method to user account
+Description :
+A new third‑party multifactor authentication method was set as the default for a user account. Changing the default MFA provider could allow sign‑ins to be approved outside of the organization’s standard authentication flow and might indicate account manipulation intended to persist access or weaken enforcement. Go through the Recommendation section to immediately investigate and mitigate associated risks.
+Medium
+T1556.006
+xdr_Suspicious3rdPartyMfaAddition
+Suspicious addition of email
+Description :
+New email was added for multiple users in a suspicious way. An attacker might have done this to gain persistence in the organization.
+Medium
+T1556.006
+xdr_SuspiciousMFAAddition
+Suspicious change to primary group ID
+Description :
+A user's primary group ID was modified. An attacker might have compromised a user account and assigned a backdoor user with strong permissions in the domain for later use.
+High
+T1098
+xdr_SuspiciousChangeInUserPrimaryGroupId
+Suspicious Entra device join or registration
+Description :
+A user was suspiciously registered or joined into a new device to Entra, originating from an IP address identified by Microsoft Threat Intelligence. An attacker might have compromised the user account to perform persistence and lateral movement. Investigate immediately to mitigate associated security risks.
+High
+T1098.005
+xdr_SuspiciousDeviceRegistration
+Suspicious Intune device registration activity
+Description :
+Microsoft Entra ID detected a potentially suspicious device registration attempt in Microsoft Intune. The device enrollment activity deviates from normal user or organizational behavior and may indicate unauthorized device onboarding or account misuse. Review the registering user, device details, location, and authentication context to confirm whether the registration was legitimate.
+Medium
+T1098.005
+xdr_SuspiciousIntuneDeviceRegistration
+Suspicious MFA tampering activity by admin account
+Description :
+An administrator account performed multifactor authentication (MFA) tampering activity after a risky authentication. An attacker might have compromised an admin account to manipulate MFA settings for possible lateral movement activity.
+Low
+T1556.006
+xdr_AdminAccountTakeover
+Suspicious removal of privileged app role assignment through Graph API
+Description :
+A privileged app role assignment was deleted through Microsoft Graph API. This activity might indicate unauthorized removal or modification of application privileges.
+High
+T1114
+xdr_SuspiciousAppRoleAssignmentDeletion
+Suspicious resource-based constrained delegation (RBCD) attribute change
+Description :
+One or more suspicious Resource-Based Constrained Delegation (RBCD)-related Active Directory (AD) attribute changes were detected. Such activity is often an initial step in RBCD attacks and might allow an attacker to impersonate users when accessing the targeted account affected by the RBCD attribute change. This behavior might indicate an attacker's attempt to achieve privilege escalation and establish persistence within the organization.
+Medium
+T1098
+xdr_SuspiciousRbcdAttributeChange
+Suspicious service principal sign-in following credential addition
+Description :
+Suspicious Service Principal sign-in detected, shortly after new credentials are added. Such activity may indicate application persistence, unauthorized credential implantation, privilege escalation, or Service Principal compromise.
+Medium
+T1098.001
+xdr_AnomalousSPNSignInAfterCredAddition
+Suspicious sign-in by a user exhibiting a spike in account update activity
+Description :
+A user account that exhibited an unusual increase in account update operations, including changes to authentication methods such as the removal of multifactor authentication (MFA), was also observed performing a suspicious sign‑in activity. This pattern might indicate attempts to modify authentication settings or access the account in a manner consistent with unauthorized use.
+Medium
+T1098
+xdr_SuspiciousSpikeUserUpdate
+User was created and assigned to Global Administrator role
+Description :
+A new user was created and assigned to Global Administrator role. An attacker might have compromised the user account to perform persistence and lateral movement.
+High
+T1136.003 , T1098.003
+xdr_SuspiciousUserCreationAndSensitiveRoleAssignment
+Privilege Escalation alerts
+The following alerts indicate that a malicious actor might be attempting to gain higher-level permissions in your organization.
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Anomalous activity following Global Administrator elevation
+Description :
+Anomalous behavior was observed on a user account around Global Administrator role elevation. The activity includes unusual Graph API patterns such as persistence, credential manipulation, policy changes, and reconnaissance, along with burst call behavior, failed access attempts, and risky sign-in events from unfamiliar locations or devices. This activity might indicate credential abuse, privilege escalation, backdoor creation, or compromise of the elevated Global Administrator account.
+Medium
+T1078.004 , T1098
+xdr_AnomalousGlobalAdminActivity
+Malicious Kerberos activity and CVE-2025-33073 exploitation attempt
+Description :
+An attempt to exploit CVE-2025-33073 vulnerability was detected on this device. An attacker might have coerced this device into unauthorized authentication. When an attacker registers or spoofs a malicious DNS record containing a specially crafted string (1UWhR), a victim device could be coerced to authenticate (for example, through PetitPotam). It resolves the malicious DNS name and depending on the configuration, either sends a Kerberos Ticket-Granting Service (TGS) to the attacker's device, for a service like a Common Internet File System (CIFS) to the victim device, or performs local New Technology LAN Manager (NTLM) authentication. The attacker then receives the TGS ticket and could use it to perform malicious activities such as dumping the Security Account Manager (SAM) database.
+High
+T1187
+xdr_SuspectedKerberosReflection
+Okta consent grant from a risky context
+Description :
+An Okta user successfully granted administrative OAuth consent to an application during a risky session. Okta flagged the session for medium or high risk or suspected threat activity. This activity might indicate that an unauthorized party used the account to grant application permissions. The grant could provide persistent access to data or APIs until the permissions and associated tokens are revoked. Verify whether a legitimate administrator approved the grant.
+Medium
+T1098
+xdr_OktaConsentGrantFromRiskyContext
+Okta session impersonation leading to privileged action for {AccountUpn}
+Description :
+An Okta impersonation session (event {ImpersonationStartEventId}) was initiated at {ImpersonateSessionTime} from IP address {IPAddress}. A privileged action {PrivilegedActionType} occurred within the same session {SessionId} at {Timestamp}. The time between events was {DeltaSeconds}s
+High
+T1548 , T1134
+xdr_OktaUserSessionImpersonationPrivilegedAction
+Potential Certighost (CVE-2026-54121) AD CS abuse
+Description :
+Activity associated with potential Certighost (CVE-2026-54121) abuse was detected in Active Directory Certificate Services (AD CS). This activity may indicate an attempt to abuse certificate enrollment or certificate-based authentication to impersonate a privileged identity, including a domain controller, and elevate privileges in the domain.
+High
+T1649 , T1550.003
+xdr_CertighostAdcsChaseAbuse
+Risky sign in followed by privilege role grant
+Description :
+A user account flagged with a high risk Microsoft Entra sign in assessment was assigned to a high privilege directory role such as Global Administrator or Privileged Role Administrator shortly after logging in, using the Add member to role operation. This sequence strongly suggests a compromised credential followed by rapid privilege escalation.
+Medium
+T1078.004 , T1098.003
+xdr_RiskySignInFollowedByPrivilegedRoleGrant
+Suspected certificate enrollment abuse (ESC15)
+Description :
+A certificate was enrolled suspiciously. An attacker might be using the ESC15 technique to exploit CVE-2024-49019 ( https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-49019 ) and escalate privileges in the forest.
+High
+T1068
+xdr_SuspectedCertificateEnrollmentESC15
+Suspicious Active Directory Certificate Services (AD CS) certificate request
+Description :
+A suspicious certificate request was detected to Active Directory Certificate Services (AD CS) with anomalous characteristics that may indicate an attempt to abuse certificate enrollment for privilege escalation or impersonation of another identity.
+High
+T1649
+xdr_SuspiciousCertificateRequest
+Suspicious Active Directory Certificate Services (AD CS) misconfigured certificate template abuse (ESC1)
+Description :
+A certificate request was detected using a template that allows the requester to supply arbitrary Subject Alternative Name (SAN) values. This may indicate an ESC1 Active Directory Certificate Services (AD CS) abuse attack, in which an attacker requests a certificate capable of authentication (Client Authentication / PKINIT) and impersonates another user or privileged account, potentially gaining unauthorized access to domain resources.
+High
+T1649
+xdr_AdcsMisconfigTemplateAbuseEsc1
+Suspicious SPN was added to a user
+Description :
+A suspicious service principal name (SPN) was added to a sensitive user. An attacker might be attempting to gain elevated access for lateral movement within the organization.
+High
+T1098
+xdr_SuspiciousAdditionOfSpnToUser
+Exfiltration alerts
+Security alert name
+Severity
+MITRE Technique
+Detector ID
+Possible data exfiltration over DNS
+Description :
+Possible data exfiltration over DNS has been detected. A threat actor may have encoded data within DNS queries to exfiltrate information from the environment while evading traditional network security controls.
+Medium
+T1048.003 , T1071.004
+xdr_PossibleDnsDataExfil

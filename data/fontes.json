@@ -1,0 +1,650 @@
+[
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs",
+  "id": "68e8c9bd12ed",
+  "posts": [
+   "contas-acesso-emergencia-entra-id",
+   "password-spray-kql-sentinel",
+   "phishing-codigo-dispositivo-entra-id"
+  ],
+  "titulo": "Azure Monitor Logs reference - AADNonInteractiveUserSignInLogs - Azure Monitor",
+  "ms_date": "2026-08-27",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "dabafc95679753f52d7d7f43c809b526739efb422b47e9eadcc9c972896f113d",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+  "id": "e827f1dd749e",
+  "posts": [
+   "consentimento-ilicito-aplicativos-entra-id",
+   "contas-acesso-emergencia-entra-id",
+   "registro-metodos-mfa-persistencia-entra-id",
+   "windows-laps-intune-entra-id"
+  ],
+  "titulo": "Azure Monitor Logs reference - AuditLogs - Azure Monitor",
+  "ms_date": "2026-08-27",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "dcbd0e53daeeb988866938950bf25d154dc0f97cda45304f533a6e15be303626",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity",
+  "id": "9dd445c00164",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Azure Monitor Logs reference - OfficeActivity - Azure Monitor",
+  "ms_date": "2026-08-27",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "ca0911b3d494e003846ff34984b0f0fec8923c45d1f1408a3d1605836002a03d",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent",
+  "id": "c79d7979d6a2",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Azure Monitor Logs reference - SecurityEvent - Azure Monitor",
+  "ms_date": "2026-08-27",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "c488df91281b7fe8cb2f6be0be0518638815846404054a0f2a8281fc9d1adea1",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+  "id": "d9abb87944b0",
+  "posts": [
+   "contas-acesso-emergencia-entra-id",
+   "password-spray-kql-sentinel",
+   "phishing-codigo-dispositivo-entra-id",
+   "registro-metodos-mfa-persistencia-entra-id"
+  ],
+  "titulo": "Azure Monitor Logs reference - SigninLogs - Azure Monitor",
+  "ms_date": "2026-08-27",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "f575077950d55901ca4a4029418f73e9ec98a8ed7a9c531e84bb452d12e9fc1c",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules",
+  "id": "c5eb890b3dea",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Create scheduled analytics rules in Microsoft Sentinel",
+  "ms_date": "2026-11-12",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "4d1aa0b327dbb71f0f3bf5d73da6b01f26150dcdc047401d52d3f1615b17491d",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference",
+  "id": "2504a3aa5942",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Windows security event sets that can be sent to Microsoft Sentinel",
+  "ms_date": "2026-08-07",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "1a3ac5348254f9a6aa728dd0c8086be966a119f03ac6120d4c8c79cf1fa2b24e",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy",
+  "id": "2c61eec9ab6b",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Anomaly detection policies in Microsoft Defender for Cloud Apps - Microsoft Defender for Cloud Apps",
+  "ms_date": "2026-11-11",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "3d705419af4be9900524b0ac887731500b07007c25ad10639474981d9cee6ee2",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-configure",
+  "id": "311d8763b862",
+  "posts": [
+   "regras-asr-protecao-padrao-defender"
+  ],
+  "titulo": "Configure ASR rules and exclusions - Microsoft Defender for Endpoint",
+  "ms_date": "2026-09-08",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "0614c1251644e1f4ce51a7dd2de60cc4252823406c14361e697a447495f11fd0",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment-test",
+  "id": "7ad580d85494",
+  "posts": [
+   "regras-asr-protecao-padrao-defender"
+  ],
+  "titulo": "Test your ASR rules deployment - Microsoft Defender for Endpoint",
+  "ms_date": "2026-07-02",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "7aeddd602a3edb67360ea00251781bd27eadf2287a538536168734eebea0acee",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview",
+  "id": "c0f4723fd966",
+  "posts": [
+   "regras-asr-protecao-padrao-defender"
+  ],
+  "titulo": "ASR rules overview - Microsoft Defender for Endpoint",
+  "ms_date": "2026-08-04",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "3831bfed08a401b4e6b3ce5faaceaa88be302c052121650867dcb0bbb8af0aff",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference",
+  "id": "6bbb7e489693",
+  "posts": [
+   "regras-asr-protecao-padrao-defender"
+  ],
+  "titulo": "ASR rules reference - Microsoft Defender for Endpoint",
+  "ms_date": "2026-09-09",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "7b93ea764c386883085900e5977b4fc5140f1afb18428ad8ecac0e30810e6e51",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-for-identity/alerts-mdi-classic",
+  "id": "7ff86843adf7",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Microsoft Defender for Identity classic security alerts - Microsoft Defender for Identity",
+  "ms_date": "2026-11-16",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "8495f9ca3a65c34a48e7989f9ac9f39f6e9e283e03e2d19de789d714ed161088",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr",
+  "id": "e269caf26aa1",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Microsoft Defender for Identity XDR security alerts - Microsoft Defender for Identity",
+  "ms_date": "2026-11-16",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "ded8d3c693e577d4c675e523a95d73d326692df213de8220786d862b7a3b090b",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-for-identity/deploy/active-directory-federation-services",
+  "id": "874048211700",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Configure sensors for AD FS, AD CS, and Microsoft Entra Connect - Microsoft Defender for Identity",
+  "ms_date": "2026-11-11",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "25af8bc5b2933cb4f82e3206716b6f50485d58a43c467b43e2c882c193faa1ef",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection",
+  "id": "0ada6438310e",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Configure Windows event auditing - Microsoft Defender for Identity",
+  "ms_date": "2026-11-11",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "d4354edb01290053bb6f67f9964f0935871a284af21c359c09c2959fffac1481",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+  "id": "df9de4048b5d",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Certificate security posture assessments - Microsoft Defender for Identity",
+  "ms_date": "2026-07-02",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "6c6c2bf385ca96a8c000ffd94b20609cfead790a12b91b7a3945be09042829e4",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants",
+  "id": "4a977e982351",
+  "posts": [
+   "consentimento-ilicito-aplicativos-entra-id"
+  ],
+  "titulo": "Detect and remediate illicit consent grants - Microsoft Defender for Office 365",
+  "ms_date": "2026-07-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "72decca220bcf27d2795e1ad4c14a5cbb5ac3e3f119d5d411c00d69d7a9421ee",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding",
+  "id": "60e620fb8d6c",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Control external email forwarding and fix 5.7.520 errors - Microsoft Defender for Office 365",
+  "ms_date": "2026-08-18",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "f702484eed8cb009f6894f7e93d2c983d6d1612fadd469b29ff491c13d4b718e",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+  "id": "9007759a8c91",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Respond to a compromised email account in Microsoft 365 - Microsoft Defender for Office 365",
+  "ms_date": "2026-07-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "0493f3153b71282baa6a9d4dd6304f4c307728c52b313ef89747188d39dfd683",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table",
+  "id": "c8748a365d2d",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "CloudAppEvents table in the advanced hunting schema - Microsoft Defender XDR",
+  "ms_date": "2025-05-15",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "f956d57e9a6807fee1879f7140a26597c67b51bdfb94e7efdbda8ae24285e9ab",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceevents-table",
+  "id": "028b0070bf09",
+  "posts": [
+   "regras-asr-protecao-padrao-defender"
+  ],
+  "titulo": "DeviceEvents table in the advanced hunting schema - Microsoft Defender XDR",
+  "ms_date": "2025-03-28",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "ebe8950e3c86c67089b2a837f1efe3a9d4685016043b5aea7459591b9ecc53b4",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identitydirectoryevents-table",
+  "id": "8c42c6cfb7cc",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "IdentityDirectoryEvents table in the advanced hunting schema - Microsoft Defender XDR",
+  "ms_date": "2025-03-28",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "fee1c6174434e9ff311a9aef1fe26e9e777abccce08a7bc238e2d0a8e088dfce",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-email-forwarding",
+  "id": "58a67f85a39f",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Alert classification for suspicious email forwarding activity - Microsoft Defender XDR",
+  "ms_date": "2026-07-02",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "df8cc0d192c7e9f6503195cd9dc1037985a29a2b0e4f8afcead89d84deb8fea2",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-forwarding-rules",
+  "id": "12cca7fdbb7f",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Alert classification for suspicious inbox forwarding rules - Microsoft Defender XDR",
+  "ms_date": "2026-07-02",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "0822d99fff1fb4b633922a8c962185011d0624b1a83f42a259fea743f82e7760",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-manipulation-rules",
+  "id": "1f0563173204",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Alert classification for suspicious inbox manipulation rules - Microsoft Defender XDR",
+  "ms_date": "2026-07-02",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "c7145cf8439d181114a025d61e77de66a7e54e9b8efaa06d8518fe4f8f52246e",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks",
+  "id": "2f52534f7598",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "What are risk detections? - Microsoft Entra ID Protection",
+  "ms_date": "2026-12-18",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "e2a32dfa43653a05b10d3a56d9a27dd24a42a6078d8ae33505ddb7ea4c7610d9",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes",
+  "id": "24ad27b2d734",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "Microsoft Entra authentication & authorization error codes - Microsoft identity platform",
+  "ms_date": "2025-02-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "d144ab612fdf3fc6a4b81de37c27ebce8c1200fd8dee8c1783aeeaa76d42bb32",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code",
+  "id": "1371f8e9e078",
+  "posts": [
+   "phishing-codigo-dispositivo-entra-id"
+  ],
+  "titulo": "OAuth 2.0 device authorization grant - Microsoft identity platform",
+  "ms_date": "2025-01-04",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "c37e4382688f146ea70c39b76ecf86b1b06b244787e2e35f5458df78ec15a784",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication",
+  "id": "37a1b15f7c81",
+  "posts": [
+   "contas-acesso-emergencia-entra-id"
+  ],
+  "titulo": "Plan for mandatory Microsoft Entra multifactor authentication (MFA) - Microsoft Entra ID",
+  "ms_date": "2026-04-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "3899ebe8056a6dfc107dd8e94b783e175b1b0dbb41bbd2cc6d2bf888e9fc435a",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad",
+  "id": "9fe69a43d971",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "Password protection in Microsoft Entra ID - Microsoft Entra ID",
+  "ms_date": "2025-03-04",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "d037036b0f38503053b9f4c5c76cf73a49e548c80ebd620efd0d866964458f9b",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass",
+  "id": "49f3f59c7286",
+  "posts": [
+   "registro-metodos-mfa-persistencia-entra-id"
+  ],
+  "titulo": "Configure a Temporary Access Pass in Microsoft Entra ID to register passwordless authentication methods - Microsoft Entra ID",
+  "ms_date": "2026-03-04",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "c5d318f55401c8d2427ce715ba54a3411a4728721122b94b06ac65c7f3e636c2",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userdevicesettings",
+  "id": "4d72307a0d21",
+  "posts": [
+   "registro-metodos-mfa-persistencia-entra-id"
+  ],
+  "titulo": "Manage authentication methods for Microsoft Entra multifactor authentication - Microsoft Entra ID",
+  "ms_date": "2025-02-27",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "27ee0b2dc3a403a438474e73e6ada0033d8cdd30e4cc91bcd3ab00d863dd45c1",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout",
+  "id": "ccd2d0aceb86",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "Prevent Attacks Using Smart Lockout - Microsoft Entra ID",
+  "ms_date": "2026-06-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "d7669198c517aade2a4699743047caa396edc73ba1459a3e6f796d52e4979738",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows",
+  "id": "2545b99b0892",
+  "posts": [
+   "phishing-codigo-dispositivo-entra-id"
+  ],
+  "titulo": "Authentication flows as a condition in Conditional Access policy - Microsoft Entra ID",
+  "ms_date": "2026-03-24",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "12f7b946d6fd7f9b596da0c0d70364e512abac9427776aa52fbb15c9634ceafe",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration",
+  "id": "0d98b8dec60b",
+  "posts": [
+   "registro-metodos-mfa-persistencia-entra-id"
+  ],
+  "titulo": "Control security information registration with Conditional Access - Microsoft Entra ID",
+  "ms_date": "2026-03-24",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "f34098d6abb2b83de7c5780f0b4ffb0368578df7b7d1178a327e728a7c8f1152",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows",
+  "id": "1e0bb8ccb994",
+  "posts": [
+   "phishing-codigo-dispositivo-entra-id"
+  ],
+  "titulo": "Block authentication flows with Conditional Access policy - Microsoft Entra ID",
+  "ms_date": "2026-03-24",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "a1be47e3ffbe8fc94d32e4b55ed78609c7eb3c270cb08545137b9edde0360616",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/devices/howto-manage-local-admin-passwords",
+  "id": "4b56d4d5ba81",
+  "posts": [
+   "windows-laps-intune-entra-id"
+  ],
+  "titulo": "Use Windows Local Administrator Password Solution (LAPS) with Microsoft Entra ID - Microsoft Entra ID",
+  "ms_date": "2024-01-16",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "329849918c9e981aa57ec03d98d97a6c59fd1a9e31d28cdd10b53fce256b384a",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+  "id": "dc9eb97e869e",
+  "posts": [
+   "consentimento-ilicito-aplicativos-entra-id"
+  ],
+  "titulo": "Configure the admin consent workflow - Microsoft Entra ID",
+  "ms_date": "2024-12-29",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "e63ffcdc3acb176502654fb80f2b71b994fe5b0a0e18b5dca71f3d47603673be",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+  "id": "80f9611a6e0d",
+  "posts": [
+   "consentimento-ilicito-aplicativos-entra-id"
+  ],
+  "titulo": "Configure How Users Consent to Applications - Microsoft Entra ID",
+  "ms_date": "2025-06-15",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "5f061e451067848801d4eb6e7442137648751ded432d8da887ce3ad5e582e953",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
+  "id": "729794da3812",
+  "posts": [
+   "consentimento-ilicito-aplicativos-entra-id"
+  ],
+  "titulo": "Review permissions granted to enterprise applications - Microsoft Entra ID",
+  "ms_date": "2025-03-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "d90c86cf52d5acaf0eaca483eb64ea7120d57d9b0ea22c59e0728e0ab4673955",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities",
+  "id": "e9a0ad218fc6",
+  "posts": [
+   "registro-metodos-mfa-persistencia-entra-id"
+  ],
+  "titulo": "Microsoft Entra audit log activity reference - Microsoft Entra ID",
+  "ms_date": "2026-11-16",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "1259c31b8f038f824dbcafab3f6cf9bc481b4160a6462ac9c437da4c31f9dca0",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+  "id": "c819651960be",
+  "posts": [
+   "contas-acesso-emergencia-entra-id"
+  ],
+  "titulo": "Manage emergency access admin accounts - Microsoft Entra ID",
+  "ms_date": "2026-06-04",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "4e8e240db8265c076f07b7df24b5e8438a3077ce142e2780923275a0df055905",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/intune/device-security/laps/deploy-policy",
+  "id": "240d2e59a66e",
+  "posts": [
+   "windows-laps-intune-entra-id"
+  ],
+  "titulo": "Deploy Intune Policies to Manage Windows LAPS - Microsoft Intune",
+  "ms_date": "2026-11-11",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "a238be4a75e383c808339ff953fba5fea0c0325d2c99358f8eb39ecb2fdf6e44",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/intune/device-security/laps/monitor",
+  "id": "e57d9b64ccec",
+  "posts": [
+   "windows-laps-intune-entra-id"
+  ],
+  "titulo": "View reports for Windows LAPS policies in Microsoft Intune - Microsoft Intune",
+  "ms_date": "2024-07-31",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "41a37b52b06778323a78409321b22081a86c62cad6f4964417c4751b6312db93",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/kusto/query/bin-function",
+  "id": "b41f096baa21",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "bin() - Kusto",
+  "ms_date": "2024-08-11",
+  "redireciona_para": "https://learn.microsoft.com/en-us/kusto/query/bin-function?view=microsoft-fabric",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "624db49519b96cc3df5894563fea95193549c672c47e0ab7a641e0a1fdf70775",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/kusto/query/dcount-aggregation-function",
+  "id": "eb6837be6f2d",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "dcount() (aggregation function) - Kusto",
+  "ms_date": "2025-01-15",
+  "redireciona_para": "https://learn.microsoft.com/en-us/kusto/query/dcount-aggregation-function?view=microsoft-fabric",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "c67dc0b0e099371975d1a2926977a1737cc7807ae18a518fa86be8f1ef2c7631",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboxrule",
+  "id": "719bb682cfd9",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "New-InboxRule (ExchangePowerShell)",
+  "ms_date": "2017-09-25",
+  "redireciona_para": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "280e5023a41a413d1471f876e0e0c1759bbce0892d1c7861296bfd2080cf6dd2",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-certification-services",
+  "id": "87cdd980770e",
+  "posts": [
+   "abuso-certificados-ad-cs-esc1"
+  ],
+  "titulo": "Audit Certification Services - Windows 10",
+  "ms_date": "2021-09-06",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "7912c29f5d684728f973f46a8b65225b88d952ed94d1d40ba3b35e0578da6aa9",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+  "id": "a90800bc6e10",
+  "posts": [
+   "regras-encaminhamento-email-exchange-online"
+  ],
+  "titulo": "Audit log activities",
+  "ms_date": "2026-11-03",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "f1cedb06664c0f49443bf4d56e361e82001269572ee705d02286bb661ea57480",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-password-spray",
+  "id": "3dfadba46307",
+  "posts": [
+   "password-spray-kql-sentinel"
+  ],
+  "titulo": "Password spray investigation",
+  "ms_date": "2026-11-04",
+  "redireciona_para": "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-password-spray",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "457526253a1294219e79fbc61198332e84ab66353d5c093e940f27d398174e9e",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings",
+  "id": "205ee7b15723",
+  "posts": [
+   "windows-laps-intune-entra-id"
+  ],
+  "titulo": "Configure Policy Settings for Windows LAPS",
+  "ms_date": "2025-06-26",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "fa3b0dd2503df21d8f12fb861933d6d1769436fb9eb82d678c7f6d8d4343b3f5",
+  "conferido_em": "2026-12-22"
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview",
+  "id": "e50fe4a71558",
+  "posts": [
+   "windows-laps-intune-entra-id"
+  ],
+  "titulo": "Windows LAPS Overview: Manage Admin Passwords",
+  "ms_date": "2026-09-14",
+  "primeira_conferencia": "2026-12-22",
+  "hash": "5023804d648055aa9793bcd499ff7aec71ee49d79547e9bf3e831a3d2c2e116d",
+  "conferido_em": "2026-12-22"
+ }
+]

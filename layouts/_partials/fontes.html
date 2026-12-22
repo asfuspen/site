@@ -1,0 +1,52 @@
+{{/* Fontes da Microsoft Learn citadas no artigo, conferidas por scripts/fontes.py.
+     Uma fonte conta como alterada quando o texto mudou ou quando a Microsoft
+     marcou a página com data posterior à revisão do artigo (campo "revisado"
+     do front matter, ou a data de publicação). Recebe dict "page" e "mode"
+     ("aviso" para o alerta no topo, "lista" para a seção no fim). */}}
+{{ $p := .page }}
+{{ $slug := "" }}{{ with $p.File }}{{ $slug = path.Base .Dir }}{{ end }}
+{{ $ref := (time.AsTime ($p.Params.revisado | default $p.Date)).Format "2006-01-02" }}
+{{ $lista := slice }}{{ $mudaram := 0 }}
+{{ range hugo.Data.fontes | default slice }}
+  {{ if in .posts $slug }}
+    {{ $texto := and .mudou_em (gt .mudou_em $ref) }}
+    {{ $data := and .ms_date (gt .ms_date $ref) }}
+    {{ if or $texto $data }}{{ $mudaram = add $mudaram 1 }}{{ end }}
+    {{ $lista = $lista | append (dict "f" . "texto" $texto "data" $data) }}
+  {{ end }}
+{{ end }}
+{{ if eq .mode "aviso" }}
+  {{ if gt $mudaram 0 }}
+  <p class="fontes-aviso">{{ if eq $mudaram 1 }}{{ T "fontes_aviso_um" }}{{ else }}{{ T "fontes_aviso" $mudaram }}{{ end }} <a href="#fontes-conferidas">{{ T "fontes_ver" }}</a></p>
+  {{ end }}
+{{ else if $lista }}
+<section class="fontes" id="fontes-conferidas" aria-labelledby="fontes-titulo">
+  <h2 id="fontes-titulo">{{ T "fontes_titulo" }}</h2>
+  <p class="muted">{{ T "fontes_intro" (dict "Ref" ((time.AsTime $ref) | time.Format ":date_medium")) }}</p>
+  <ul>
+  {{ range sort $lista "f.titulo" }}
+    {{ $f := .f }}
+    <li{{ if or .texto .data }} class="mudou"{{ end }}>
+      <a href="{{ $f.url }}" target="_blank" rel="noopener">{{ $f.titulo | default $f.url }}</a>
+      <span class="fontes-meta">
+        {{ with $f.ms_date }}{{ T "fontes_ms_date" }} {{ (time.AsTime .) | time.Format ":date_medium" }}.{{ end }}
+        {{ with $f.conferido_em }}{{ T "fontes_conferida" }} {{ (time.AsTime .) | time.Format ":date_medium" }}.{{ end }}
+        {{ with $f.erro }}{{ T "fontes_erro" }}{{ end }}
+      </span>
+      {{ if .data }}<span class="fontes-estado">{{ T "fontes_data_nova" }}</span>{{ end }}
+      {{ if .texto }}
+      <span class="fontes-estado">{{ T "fontes_texto_mudou" ((time.AsTime $f.mudou_em) | time.Format ":date_medium") }}</span>
+      {{ with $f.trechos }}
+      <details>
+        <summary>{{ T "fontes_trechos" }}</summary>
+        <ul class="fontes-diff">
+          {{ range . }}<li class="{{ .tipo }}"><span>{{ T (printf "fontes_%s" .tipo) }}</span> {{ .texto }}</li>{{ end }}
+        </ul>
+      </details>
+      {{ end }}
+      {{ end }}
+    </li>
+  {{ end }}
+  </ul>
+</section>
+{{ end }}
