@@ -1,0 +1,51 @@
+name: Conferir fontes
+
+# Todo dia, abre as páginas da Microsoft Learn citadas nos artigos e compara
+# com a última leitura (scripts/fontes.py). Se algo mudou, abre um pull
+# request com o novo estado, para revisão antes de publicar.
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 06:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir as páginas citadas
+        run: python3 scripts/fontes.py | tee resumo.txt
+      - name: Abrir pull request se algo mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/fontes.json fontes/; then
+            echo "Nenhuma fonte mudou."
+            exit 0
+          fi
+          ramo="fontes/$(date +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$ramo"
+          git add data/fontes.json fontes/
+          git commit -m "Fontes conferidas em $(date +%F)"
+          git push -u origin "$ramo"
+          {
+            echo "Resultado da conferência diária das páginas da Microsoft Learn citadas nos artigos."
+            echo
+            echo '```'
+            grep -E '^(mudou|nova|falhou)' resumo.txt || true
+            tail -1 resumo.txt
+            echo '```'
+            echo
+            echo "Os artigos afetados passam a mostrar o aviso quando este pull request for aceito. Depois de revisar um artigo, acrescente \`revisado: AAAA-MM-DD\` no front matter dele para tirar o aviso."
+          } > corpo.md
+          gh pr create --title "Fontes conferidas em $(date +%F)" --body-file corpo.md --base main --head "$ramo"

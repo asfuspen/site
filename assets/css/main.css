@@ -589,3 +589,21 @@ h1, h2, h3 { font-family: var(--body); letter-spacing: -.015em; }
 .projects h2 { font-size: 1.1rem; }
 .projects li { padding-block: 16px; }
 .projects p { max-width: 70ch; margin-top: 4px; }
+
+/* Fontes conferidas (scripts/fontes.py) */
+.fontes-aviso { border-left: 3px solid var(--warn); padding: 10px 14px; margin: 0 0 24px; background: color-mix(in srgb, var(--warn) 8%, transparent); }
+.fontes { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.fontes > ul { list-style: none; padding: 0; margin: 16px 0 0; }
+.fontes > ul > li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fontes > ul > li > a { font-weight: 600; }
+.fontes-meta { display: block; color: var(--muted); font-size: .9rem; }
+.fontes-estado { display: block; color: var(--warn); font-size: .92rem; margin-top: 4px; }
+.fontes li.mudou { border-left: 3px solid var(--warn); padding-left: 12px; }
+.fontes details { margin-top: 8px; font-size: .92rem; }
+.fontes-diff { list-style: none; padding: 0; margin: 8px 0 0; }
+.fontes-diff li { padding: 6px 0; border-top: 1px dashed var(--line); }
+.fontes-diff li span { font-weight: 600; margin-right: 4px; }
+.fontes-diff .entrou span { color: var(--accent); }
+.fontes-diff .saiu span { color: var(--warn); }
+.prose .fontes li::before { content: none; }
+.prose .fontes ul { padding-left: 0; }

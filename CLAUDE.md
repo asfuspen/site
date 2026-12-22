@@ -5,7 +5,7 @@ Site pessoal de Alessandro Ferreira sobre cibersegurança, em português do Bras
 ## Regras para posts
 
 - Cada post fica em `content/posts/<slug>/index.md`, com slug em minúsculas, sem acentos e com hífens.
-- Front matter obrigatório: `title`, `date`, `draft`, `description`, `summary`, `categories`, `tags`, `nivel` (`iniciante`, `intermediario` ou `avancado`). Opcionais: `mitre` para o mapa ATT&CK, no formato `- { tatica: "TA0006", tecnica: "T1110.003", nome: "Password Spraying" }` com identificadores e nomes oficiais conferidos em attack.mitre.org (a tática precisa existir em `data/mitre.yaml`, que segue a matriz atual de 15 táticas); `series: ["Nome da série"]` para posts em sequência e `featured: true` para destacar na página inicial.
+- Front matter obrigatório: `title`, `date`, `draft`, `description`, `summary`, `categories`, `tags`, `nivel` (`iniciante`, `intermediario` ou `avancado`). Opcionais: `mitre` para o mapa ATT&CK, no formato `- { tatica: "TA0006", tecnica: "T1110.003", nome: "Password Spraying" }` com identificadores e nomes oficiais conferidos em attack.mitre.org (a tática precisa existir em `data/mitre.yaml`, que segue a matriz atual de 15 táticas); `series: ["Nome da série"]` para posts em sequência, `featured: true` para destacar na página inicial e `revisado: AAAA-MM-DD` quando o artigo for conferido de novo contra as fontes que mudaram (tira o aviso de fonte alterada).
 - O site é bilíngue. Todo post tem a versão em português em `index.md` e a tradução em inglês em `index.en.md`, na mesma pasta, com o mesmo `date`, `nivel` e código. Traduza título, descrição, resumo, categorias, tags e texto.
 - Consultas KQL reutilizáveis também entram na biblioteca, com um arquivo por consulta em `data/kql/<id>.yaml` (campos `id`, `ordem`, `titulo`, `title_en`, `descricao`, `desc_en`, `produto`, `tabela`, `tags`, `mitre`, `query`). O nome do arquivo é o `id`. Em `ordem`, use a data do post no formato `AAAAMMDD` (por exemplo `20261115`), para a consulta nova entrar no fim da lista. Campos opcionais: `post` (slug do artigo que explica a consulta, para ligar as duas páginas) e `data` (`AAAA-MM-DD`, só para consultas antigas cujo `ordem` não é uma data). Cada arquivo gera uma página própria em `/kql/<id>/` por meio de `content/kql/_content.gotmpl`. Para a tabela virar link, acrescente a página de referência dela em `data/tabelas.yaml`, depois de abrir e conferir a página. Nunca edite o arquivo de outra consulta para acrescentar a sua. Só inclua tabelas e colunas confirmadas na documentação oficial.
 - Posts novos entram sempre por pull request, nunca direto na `main`. O Alessandro revisa e aprova antes de publicar.
@@ -29,6 +29,10 @@ Site pessoal de Alessandro Ferreira sobre cibersegurança, em português do Bras
 - Negrito só em termo que o leitor vai procurar na página, nunca para dar ênfase.
 - Lista só para itens paralelos. Explicação e raciocínio ficam em parágrafo.
 - No visual: nada de rótulo decorativo acima de título, seta em link, capa abstrata gerada, contador de números, animação de entrada ou bloco de chamada com gradiente. A página inicial é o nome do autor e a lista de artigos.
+
+## Fontes conferidas
+
+`scripts/fontes.py` abre todas as páginas de learn.microsoft.com citadas em `content/posts` e grava o estado em `data/fontes.json` e o texto lido em `fontes/textos/`. A rotina `.github/workflows/fontes.yml` roda todo dia e abre um pull request quando alguma página muda. O artigo mostra um aviso quando uma fonte mudou depois da data de revisão (`revisado` ou, sem ele, `date`). Depois de criar um post novo, rode `python3 scripts/fontes.py` para incluir as fontes dele.
 
 ## Verificação
 

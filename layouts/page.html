@@ -44,7 +44,9 @@
         </dl>
       </aside>
       {{ end }}
+      {{ partial "fontes.html" (dict "page" . "mode" "aviso") }}
       {{ .Content }}
+      {{ partial "fontes.html" (dict "page" . "mode" "lista") }}
       {{ with .GetTerms "tags" }}
       <ul class="tagcloud small">
         {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title | lower }}</a></li>{{ end }}
