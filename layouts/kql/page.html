@@ -12,6 +12,7 @@
   <div class="wrap query-grid">
     <div class="prose">
       {{ .Content }}
+      {{ partial "kql-teste.html" $q.id }}
       <p class="kql-note mono">{{ T "kql_note" }}</p>
       <div class="share mono">
         <span>{{ T "share" }}</span>

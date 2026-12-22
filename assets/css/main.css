@@ -607,3 +607,12 @@ h1, h2, h3 { font-family: var(--body); letter-spacing: -.015em; }
 .fontes-diff .saiu span { color: var(--warn); }
 .prose .fontes li::before { content: none; }
 .prose .fontes ul { padding-left: 0; }
+
+/* Teste automático da consulta (scripts/testar_kql.py) */
+.kql-teste { margin: 28px 0; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; }
+.kql-teste.falhou { border-left-color: var(--warn); }
+.kql-teste h2 { margin-top: 0; font-size: 1.2rem; }
+.kql-teste table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 10px 0; }
+.kql-teste th, .kql-teste td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.kql-teste td:last-child, .kql-teste th:last-child { text-align: right; }
+.prose .kql-teste li::before { content: none; }

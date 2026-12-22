@@ -34,6 +34,10 @@ Site pessoal de Alessandro Ferreira sobre cibersegurança, em português do Bras
 
 `scripts/fontes.py` abre todas as páginas de learn.microsoft.com citadas em `content/posts` e grava o estado em `data/fontes.json` e o texto lido em `fontes/textos/`. A rotina `.github/workflows/fontes.yml` roda todo dia e abre um pull request quando alguma página muda. O artigo mostra um aviso quando uma fonte mudou depois da data de revisão (`revisado` ou, sem ele, `date`). Depois de criar um post novo, rode `python3 scripts/fontes.py` para incluir as fontes dele.
 
+## Consultas testadas
+
+`scripts/testar_kql.py` roda cada consulta de `data/kql/` que tem um arquivo `testes/kql/<id>.json` no emulador do Kusto (contêiner `mcr.microsoft.com/azuredataexplorer/kustainer-linux`, sem conta Azure) e grava o resultado em `data/kql_testes.json`, que aparece na página da consulta. O arquivo de teste traz as tabelas só com as colunas que a consulta usa, com os tipos da página de referência da tabela, linhas fictícias marcadas em `_grupo` (ataque ou ruído, horário em minutos a partir de três horas atrás), `deve_aparecer` e `nao_deve_aparecer`. Use Contoso e IPs de documentação (RFC 5737). O teste roda no pull request, que falha se a consulta falhar, e na publicação diária do site. Ao criar uma consulta nova, crie o teste dela.
+
 ## Verificação
 
 Antes de abrir um pull request, rode `hugo --gc --minify --buildDrafts` e confirme que o build passa.

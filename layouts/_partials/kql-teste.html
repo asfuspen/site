@@ -1,0 +1,19 @@
+{{/* Resultado do teste automático da consulta (scripts/testar_kql.py). Recebe o id da consulta. */}}
+{{ with index (hugo.Data.kql_testes | default dict) . }}
+<section class="kql-teste{{ if not .passou }} falhou{{ end }}" aria-labelledby="kql-teste-titulo">
+  <h2 id="kql-teste-titulo">{{ T "kqlt_titulo" }}</h2>
+  <p>
+    {{ $d := (time.AsTime .data) | time.Format ":date_medium" }}
+    {{ if .passou }}{{ T "kqlt_passou" (dict "Data" $d "Linhas" .linhas_plantadas "Esperados" .esperados "Ruidos" .ruidos) }}{{ else }}{{ T "kqlt_falhou" (dict "Data" $d) }}{{ end }}
+  </p>
+  {{ with .falhas }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{ if eq site.Language.Lang "pt-br" }}
+  <table>
+    <thead><tr><th>{{ T "kqlt_grupo" }}</th><th>{{ T "kqlt_linhas" }}</th></tr></thead>
+    <tbody>{{ range .grupos }}<tr><td>{{ .nome }}</td><td>{{ .linhas }}</td></tr>{{ end }}</tbody>
+  </table>
+  <p class="muted">{{ .nota }}</p>
+  {{ end }}
+  <p class="muted">{{ T "kqlt_limite" }} <a href="https://github.com/asfuspen/site/blob/main/{{ .arquivo }}" target="_blank" rel="noopener">{{ T "kqlt_dados" }}</a> · {{ T "kqlt_motor" }} {{ .motor }}</p>
+</section>
+{{ end }}

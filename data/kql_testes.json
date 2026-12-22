@@ -1,0 +1,70 @@
+{
+ "login-apos-spray": {
+  "passou": true,
+  "falhas": [],
+  "grupos": [
+   {
+    "nome": "ataque: spray de 203.0.113.45 em 12 contas",
+    "linhas": 12
+   },
+   {
+    "nome": "ruído: 3 pessoas errando a senha na rede do escritório",
+    "linhas": 3
+   },
+   {
+    "nome": "ruído: 15 tentativas contra uma única conta",
+    "linhas": 15
+   },
+   {
+    "nome": "ruído: logins normais",
+    "linhas": 2
+   },
+   {
+    "nome": "ataque: senha descoberta e login concluído",
+    "linhas": 1
+   },
+   {
+    "nome": "ataque: senha descoberta, barrado no MFA",
+    "linhas": 1
+   }
+  ],
+  "linhas_plantadas": 34,
+  "linhas_devolvidas": 2,
+  "esperados": 2,
+  "ruidos": 2,
+  "nota": "Dados fictícios. Contoso é o nome de exemplo da Microsoft; os IPs são das faixas reservadas para documentação (RFC 5737). A tabela tem só as colunas que a consulta usa, com os tipos da referência da tabela SigninLogs.",
+  "arquivo": "testes/kql/login-apos-spray.json",
+  "data": "2026-12-22",
+  "motor": "2026.12.22.0543-2651-57b724d-master"
+ },
+ "password-spray": {
+  "passou": true,
+  "falhas": [],
+  "grupos": [
+   {
+    "nome": "ataque: spray de 203.0.113.45 em 12 contas",
+    "linhas": 12
+   },
+   {
+    "nome": "ruído: 3 pessoas errando a senha na rede do escritório",
+    "linhas": 3
+   },
+   {
+    "nome": "ruído: 15 tentativas contra uma única conta",
+    "linhas": 15
+   },
+   {
+    "nome": "ruído: logins normais",
+    "linhas": 2
+   }
+  ],
+  "linhas_plantadas": 32,
+  "linhas_devolvidas": 1,
+  "esperados": 1,
+  "ruidos": 2,
+  "nota": "Dados fictícios. Contoso é o nome de exemplo da Microsoft; os IPs são das faixas reservadas para documentação (RFC 5737). A tabela tem só as colunas que a consulta usa, com os tipos da referência da tabela SigninLogs.",
+  "arquivo": "testes/kql/password-spray.json",
+  "data": "2026-12-22",
+  "motor": "2026.12.22.0543-2651-57b724d-master"
+ }
+}
